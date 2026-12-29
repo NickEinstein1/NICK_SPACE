@@ -9,6 +9,7 @@ export interface OriginCard {
 export interface DisciplineItem {
   name: string;
   detail: string;
+  href?: string;
 }
 
 export interface MissionMetric {
@@ -110,7 +111,11 @@ export const ORIGIN_CARDS: OriginCard[] = [
 
 export const HARDWARE_ITEMS: DisciplineItem[] = [
   { name: "FPGA & RTL design", detail: "Verilog · SV · HLS" },
-  { name: "Low-level C & systems", detail: "Memory · Shell · POSIX" },
+  {
+    name: "C portfolio",
+    detail: "Memory · Shell · POSIX",
+    href: "https://github.com/NickEinstein1/alx-low_level_programming",
+  },
   { name: "Embedded systems", detail: "RISC-V · ARM · RTOS" },
   { name: "Power & sensing", detail: "GaN · IMU · LiDAR" },
 ];
@@ -298,37 +303,37 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    slug: "low-level-c-systems",
+    slug: "c-portfolio",
     code: "MISSION 006",
-    title: "LOW-LEVEL C",
+    title: "C PORTFOLIO",
     summary:
-      "Systems programming repository in C exploring direct memory layout, pointers, compilation, and close-to-hardware execution.",
+      "C portfolio exploring direct memory layout, pointers, compilation, and close-to-hardware execution.",
     chips: ["C", "Hardware", "Memory", "POSIX"],
     accent: "or",
     year: "2024",
     status: "CORE · ★ 1",
-    role: "Systems Programmer",
+    role: "C Developer",
     language: "C",
     stars: 1,
     forks: 0,
     repoUrl: "https://github.com/NickEinstein1/alx-low_level_programming",
     category: "systems",
     overview:
-      "The closest foundation to silicon and computer hardware on NickEinstein1 — low-level C programming covering direct memory management, pointer arithmetic, data structures, and system interfaces that sit right above the machine.",
+      "The closest foundation to silicon and computer hardware on NickEinstein1 — a C portfolio covering direct memory management, pointer arithmetic, data structures, and system interfaces that sit right above the machine.",
     architecture: [
       "Manual memory allocation, pointer mechanics, and bit-level data manipulation in C.",
       "Compilation, linking, and static/dynamic library fundamentals close to the hardware ABI.",
       "Companion repositories include custom UNIX shell (simple_shell) and libc printf() implementations.",
     ],
     outcomes: [
-      "Forms the bare-metal systems foundation behind real-time security, vision, and audio engineering.",
-      "Paired with standalone C systems builds: simple_shell and _printf.",
+      "Forms the bare-metal foundation behind real-time security, vision, and audio engineering.",
+      "Paired with standalone C builds: simple_shell and _printf.",
     ],
     metrics: [
       { label: "GITHUB STARS", value: "1" },
       { label: "FORKS", value: "0" },
       { label: "PRIMARY LANG", value: "C" },
-      { label: "LAYER", value: "Systems" },
+      { label: "LAYER", value: "C Portfolio" },
     ],
   },
 ];

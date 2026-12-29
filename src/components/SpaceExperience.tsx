@@ -234,7 +234,18 @@ export function SpaceExperience() {
               <ul>
                 {HARDWARE_ITEMS.map((item) => (
                   <li key={item.name}>
-                    {item.name}
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--fg)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--cy)]"
+                      >
+                        {item.name} ↗
+                      </a>
+                    ) : (
+                      item.name
+                    )}
                     <span>{item.detail}</span>
                   </li>
                 ))}
@@ -297,7 +308,16 @@ export function SpaceExperience() {
                       </span>
                     </div>
                   </div>
-                  <h5>{mission.title}</h5>
+                  <h5>
+                    <a
+                      href={mission.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition hover:text-[var(--cy)]"
+                    >
+                      {mission.title}
+                    </a>
+                  </h5>
                   <p>{mission.summary}</p>
                 </div>
                 <div>
@@ -331,7 +351,7 @@ export function SpaceExperience() {
 
           <Reveal className="mt-10 border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.24em] text-[var(--or)]">
-              <span>{"// SYSTEMS, LOW-LEVEL C & DEPLOYED BUILDS"}</span>
+              <span>{"// SYSTEMS, C PORTFOLIO & DEPLOYED BUILDS"}</span>
               <span className="text-[var(--dim)]">GITHUB.COM/NICKEINSTEIN1</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
