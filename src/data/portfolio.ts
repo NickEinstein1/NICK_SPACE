@@ -75,6 +75,7 @@ export interface ScrollCaption {
 }
 
 export const GITHUB_PROFILE_URL = "https://github.com/NickEinstein1";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/nickme001";
 
 export const SITE_META = {
   name: "KAEL ORION",
@@ -84,6 +85,7 @@ export const SITE_META = {
   locationNow: "Silicon Valley, CA · 37.3861° N · 122.0839° W",
   email: "hello@example.com",
   github: GITHUB_PROFILE_URL,
+  linkedin: LINKEDIN_URL,
 };
 
 export const ORIGIN_CARDS: OriginCard[] = [

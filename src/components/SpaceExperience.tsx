@@ -2,11 +2,12 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github, Linkedin } from "lucide-react";
 import {
   AI_ITEMS,
   GITHUB_PROFILE_URL,
   HARDWARE_ITEMS,
+  LINKEDIN_URL,
   MISSIONS,
   ORIGIN_CARDS,
   PUBLICATIONS,
@@ -515,6 +516,29 @@ export function SpaceExperience() {
           </Reveal>
 
           <ContactForm />
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              <Linkedin className="h-4 w-4" />
+              LinkedIn
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn alt"
+            >
+              <Github className="h-4 w-4" />
+              GitHub
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </section>
       </main>
 
@@ -535,6 +559,15 @@ export function SpaceExperience() {
           >
             <Github className="h-4 w-4" />
             GitHub
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            <Linkedin className="h-4 w-4" />
+            LinkedIn
           </a>
         </div>
         © 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
