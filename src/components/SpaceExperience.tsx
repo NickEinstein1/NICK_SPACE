@@ -2,13 +2,14 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github } from "lucide-react";
 import {
   AI_ITEMS,
   GITHUB_PROFILE_URL,
   HARDWARE_ITEMS,
   MISSIONS,
   ORIGIN_CARDS,
+  PUBLICATIONS,
   RELATED_REPOS,
   SCROLL_CAPTIONS,
   STATS,
@@ -397,8 +398,82 @@ export function SpaceExperience() {
           </Reveal>
         </section>
 
+        <section className="portfolio-section" id="publications">
+          <h3 className="t">{"// 03 · Publications · Zenodo"}</h3>
+          <Reveal>
+            <h2 className="s">
+              Research papers.
+              <br />
+              Open &amp; peer-accessible.
+            </h2>
+          </Reveal>
+
+          <Reveal className="flex flex-col gap-5">
+            {PUBLICATIONS.map((pub) => (
+              <article
+                key={pub.id}
+                className="group border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md transition duration-300 hover:border-[var(--cy)] hover:shadow-[0_0_50px_rgba(77,243,255,0.14)] sm:p-8"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.22em]">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-[var(--or)]">{pub.code}</span>
+                    <span className="text-[var(--ln)]">|</span>
+                    <span className="text-[var(--cy)]">{pub.type}</span>
+                    <span className="text-[var(--ln)]">|</span>
+                    <span className="text-[var(--dim)]">{pub.date}</span>
+                  </div>
+                  <span className="border border-[var(--ln)] px-2 py-0.5 text-[10px] text-[var(--dim)]">
+                    {pub.license}
+                  </span>
+                </div>
+
+                <h4 className="mt-4 text-xl font-bold leading-snug tracking-[-0.02em] sm:text-2xl">
+                  <a
+                    href={pub.doiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition group-hover:text-[var(--cy)]"
+                  >
+                    {pub.title}
+                  </a>
+                </h4>
+
+                <p className="mt-2 font-mono text-xs tracking-[0.06em] text-[var(--fg)]/80">
+                  {pub.authors}
+                </p>
+
+                <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[var(--dim)] sm:text-[15px]">
+                  {pub.summary}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ln)] pt-4">
+                  <div className="chips" style={{ marginTop: 0 }}>
+                    {pub.chips.map((chip) => (
+                      <span key={chip}>{chip}</span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-[0.14em]">
+                    <span className="text-[var(--dim)]">DOI:{pub.doi}</span>
+                    <a
+                      href={pub.doiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-[var(--cy)] transition hover:underline"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      READ PAPER
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </Reveal>
+        </section>
+
         <section className="portfolio-section" id="stats">
-          <h3 className="t">{"// 03 · Telemetry"}</h3>
+          <h3 className="t">{"// 04 · Telemetry"}</h3>
           <Reveal className="stat">
             {STATS.map((stat) => (
               <div key={stat.label}>
@@ -421,7 +496,7 @@ export function SpaceExperience() {
         </div>
 
         <section className="portfolio-section end" id="contact">
-          <h3 className="t">{"// 04 · Open channel"}</h3>
+          <h3 className="t">{"// 05 · Open channel"}</h3>
           <Reveal>
             <h2>
               Let’s build
@@ -448,6 +523,10 @@ export function SpaceExperience() {
           <button id="loop" type="button" className="btn alt">
             ↺ Return to Andromeda
           </button>
+          <a href="#publications" className="btn or">
+            <BookOpen className="h-4 w-4" />
+            Publications
+          </a>
           <a
             href={GITHUB_PROFILE_URL}
             target="_blank"
