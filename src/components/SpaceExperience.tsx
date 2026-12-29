@@ -2,12 +2,14 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
 import {
   AI_ITEMS,
+  GITHUB_PROFILE_URL,
   HARDWARE_ITEMS,
   MISSIONS,
   ORIGIN_CARDS,
+  RELATED_REPOS,
   SCROLL_CAPTIONS,
   STATS,
   TECH_STACK,
@@ -259,22 +261,41 @@ export function SpaceExperience() {
         </section>
 
         <section className="portfolio-section" id="work">
-          <h3 className="t">{"// 02 · Missions"}</h3>
-          <Reveal>
-            <h2 className="s">
-              Things that
+          <h3 className="t">{"// 02 · Missions · GitHub"}</h3>
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="s" style={{ marginBottom: 0 }}>
+              Real builds.
               <br />
-              shouldn’t exist yet.
+              Shipped in public.
             </h2>
+            <a
+              href={`${GITHUB_PROFILE_URL}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn alt mb-2"
+            >
+              <Github className="h-4 w-4" />
+              All 30 repos on GitHub
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </Reveal>
 
-          <Reveal className="card-grid">
+          <Reveal className="card-grid mt-10">
             {MISSIONS.map((mission) => (
-              <TiltCard key={mission.slug} href={`/missions/${mission.slug}`}>
+              <TiltCard key={mission.slug}>
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="id">{mission.code}</div>
-                    <ArrowUpRight className="h-4 w-4 text-[var(--cy)] opacity-75" />
+                    <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--dim)]">
+                      <span className="inline-flex items-center gap-1 text-[var(--cy)]">
+                        <Star className="h-3 w-3" />
+                        {mission.stars}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <GitFork className="h-3 w-3" />
+                        {mission.forks}
+                      </span>
+                    </div>
                   </div>
                   <h5>{mission.title}</h5>
                   <p>{mission.summary}</p>
@@ -285,12 +306,85 @@ export function SpaceExperience() {
                       <span key={chip}>{chip}</span>
                     ))}
                   </div>
-                  <div className="mt-4 font-mono text-[10px] tracking-[0.2em] text-[var(--dim)]">
-                    VIEW DOSSIER →
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--ln)] pt-4 font-mono text-[10px] tracking-[0.2em]">
+                    <Link
+                      href={`/missions/${mission.slug}`}
+                      className="text-[var(--cy)] transition hover:underline"
+                    >
+                      VIEW DOSSIER →
+                    </Link>
+                    <a
+                      href={mission.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--dim)] transition hover:text-[var(--fg)]"
+                    >
+                      <Github className="h-3.5 w-3.5" />
+                      SOURCE
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
                   </div>
                 </div>
               </TiltCard>
             ))}
+          </Reveal>
+
+          <Reveal className="mt-10 border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.24em] text-[var(--or)]">
+              <span>{"// SYSTEMS, LOW-LEVEL C & DEPLOYED BUILDS"}</span>
+              <span className="text-[var(--dim)]">GITHUB.COM/NICKEINSTEIN1</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {RELATED_REPOS.map((repo) => (
+                <div
+                  key={repo.name}
+                  className="flex flex-col justify-between border border-[var(--ln)]/80 bg-[rgba(2,5,18,0.68)] p-4 transition hover:border-[var(--cy)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                      <a
+                        href={repo.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="truncate font-bold text-[var(--fg)] transition hover:text-[var(--cy)]"
+                      >
+                        {repo.name}
+                      </a>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[var(--cy)]">
+                        <Star className="h-3 w-3" />
+                        {repo.stars}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">
+                      {repo.description}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em]">
+                    <span className="text-[var(--or)]">{repo.language}</span>
+                    <div className="flex items-center gap-3">
+                      {repo.liveUrl && (
+                        <a
+                          href={repo.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[var(--cy)] transition hover:underline"
+                        >
+                          LIVE ↗
+                        </a>
+                      )}
+                      <a
+                        href={repo.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--dim)] transition hover:text-[var(--fg)]"
+                      >
+                        REPO ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </section>
 
@@ -341,10 +435,21 @@ export function SpaceExperience() {
       </main>
 
       <footer className="portfolio-footer">
-        <button id="loop" type="button" className="btn alt mb-5">
-          ↺ Return to Andromeda
-        </button>
-        <br />© 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
+        <div className="mb-5 flex flex-wrap items-center justify-center gap-4">
+          <button id="loop" type="button" className="btn alt">
+            ↺ Return to Andromeda
+          </button>
+          <a
+            href={GITHUB_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            <Github className="h-4 w-4" />
+            GitHub
+          </a>
+        </div>
+        © 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
       </footer>
     </>
   );

@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Cpu, Activity, CheckCircle2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Cpu,
+  Activity,
+  CheckCircle2,
+  GitFork,
+  Github,
+  Star,
+} from "lucide-react";
 import { DeepSpaceGL } from "@/components/DeepSpaceGL";
 import { MISSIONS, getMissionBySlug } from "@/data/portfolio";
 
@@ -51,7 +61,15 @@ export default async function MissionDetailPage({
         <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-[var(--or)]">
           <span>{mission.code}</span>
           <span className="text-[var(--ln)]">|</span>
-          <span className="text-[var(--cy)]">{mission.status}</span>
+          <span className="inline-flex items-center gap-1 text-[var(--cy)]">
+            <Star className="h-3.5 w-3.5" />
+            {mission.stars} STARS
+          </span>
+          <span className="text-[var(--ln)]">|</span>
+          <span className="inline-flex items-center gap-1 text-[var(--dim)]">
+            <GitFork className="h-3.5 w-3.5" />
+            {mission.forks} FORKS
+          </span>
           <span className="text-[var(--ln)]">|</span>
           <span className="text-[var(--dim)]">{mission.year}</span>
         </div>
@@ -63,6 +81,30 @@ export default async function MissionDetailPage({
         <p className="mt-5 max-w-2xl text-lg font-light leading-relaxed text-[var(--dim)] sm:text-xl">
           {mission.summary}
         </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a
+            href={mission.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            <Github className="h-4 w-4" />
+            View on GitHub
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+          {mission.liveUrl && (
+            <a
+              href={mission.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn or"
+            >
+              Live Demo
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
+        </div>
 
         <div className="chips mt-6">
           {mission.chips.map((chip) => (

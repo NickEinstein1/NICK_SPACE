@@ -26,10 +26,25 @@ export interface Mission {
   year: string;
   status: string;
   role: string;
+  language: string;
+  stars: number;
+  forks: number;
+  repoUrl: string;
+  liveUrl?: string;
+  category: "ai" | "security" | "vision" | "systems";
   overview: string;
   architecture: string[];
   outcomes: string[];
   metrics: MissionMetric[];
+}
+
+export interface RelatedRepo {
+  name: string;
+  stars: number;
+  language: string;
+  description: string;
+  repoUrl: string;
+  liveUrl?: string;
 }
 
 export interface StatItem {
@@ -46,6 +61,8 @@ export interface ScrollCaption {
   low?: boolean;
 }
 
+export const GITHUB_PROFILE_URL = "https://github.com/NickEinstein1";
+
 export const SITE_META = {
   name: "KAEL ORION",
   role: "Hardware × AI Engineer",
@@ -53,6 +70,7 @@ export const SITE_META = {
   locationOrigin: "Nairobi, Kenya · 1.2864° S · 36.8172° E · 1,795 M",
   locationNow: "Silicon Valley, CA · 37.3861° N · 122.0839° W",
   email: "hello@example.com",
+  github: GITHUB_PROFILE_URL,
 };
 
 export const ORIGIN_CARDS: OriginCard[] = [
@@ -92,165 +110,300 @@ export const ORIGIN_CARDS: OriginCard[] = [
 
 export const HARDWARE_ITEMS: DisciplineItem[] = [
   { name: "FPGA & RTL design", detail: "Verilog · SV · HLS" },
-  { name: "PCB & high-speed layout", detail: "12-layer · DDR4" },
+  { name: "Low-level C & systems", detail: "Memory · Shell · POSIX" },
   { name: "Embedded systems", detail: "RISC-V · ARM · RTOS" },
   { name: "Power & sensing", detail: "GaN · IMU · LiDAR" },
 ];
 
 export const AI_ITEMS: DisciplineItem[] = [
-  { name: "Edge inference", detail: "INT4 · TensorRT" },
-  { name: "Vision & sensor fusion", detail: "ViT · SLAM" },
-  { name: "LLMs & agents", detail: "LoRA · RAG" },
-  { name: "Reinforcement learning", detail: "PPO · sim2real" },
+  { name: "Real-time AI & IDS", detail: "Snort · Anomaly ML" },
+  { name: "Multimodal voice & vision", detail: "Whisper · Piper · CV" },
+  { name: "Multi-agent systems", detail: "CrewAI · MCP · RAG" },
+  { name: "Applied risk modeling", detail: "CatBoost · Climate AI" },
 ];
 
 export const MISSIONS: Mission[] = [
   {
-    slug: "neuron-x",
+    slug: "catia",
     code: "MISSION 001",
-    title: "NEURON-X",
+    title: "CATIA",
     summary:
-      "A 3-watt FPGA accelerator that runs transformer inference at the edge, with custom quantized MAC arrays.",
-    chips: ["FPGA", "INT4", "3 W", "40 TOPS"],
+      "Catastrophe AI system integrating machine learning, actuarial science, and risk analysis to assess natural hazards and financial impacts.",
+    chips: ["Python", "Catastrophe AI", "ML", "Climate Risk"],
     accent: "cy",
     year: "2026",
-    status: "SILICON PROVEN",
-    role: "Lead RTL & Quantization Architect",
+    status: "ACTIVE · ★ 8",
+    role: "Creator · AI & Risk Modeling",
+    language: "Python",
+    stars: 8,
+    forks: 2,
+    repoUrl: "https://github.com/NickEinstein1/CATIA",
+    category: "ai",
     overview:
-      "NEURON-X shrinks transformer inference down to a pocket power envelope. By co-designing an INT4 weight-stationary systolic MAC array alongside a hardware-aware quantization pipeline, it removes off-chip DDR4 bottlenecks for real-time edge language and vision models.",
+      "CATIA is the highest-starred repository on NickEinstein1 — a catastrophe AI platform combining machine learning, actuarial science, and risk analysis to evaluate natural hazards such as hurricanes, floods, and wildfires alongside their financial impact and mitigation strategies.",
     architecture: [
-      "Custom SystemVerilog systolic array with dual-issue INT4/INT8 fused multiply-accumulate tiles.",
-      "Zero-bubble scratchpad DMA scheduler keeping on-chip BRAM utilization above 92% during attention sweeps.",
-      "Calibration and post-training quantization compiler lowering PyTorch graphs directly to microcode.",
-      "4-layer impedance-controlled carrier PCB with GaN point-of-load regulation and thermal telemetry.",
+      "Python-based catastrophe modeling pipeline integrating hazard analytics with financial risk quantification.",
+      "AI and ML modules focused on disaster risk management, climate-tech assessment, and scenario evaluation.",
+      "Designed for transparent mitigation strategy analysis across hurricanes, floods, and wildfires.",
     ],
     outcomes: [
-      "Achieved 40 TOPS peak throughput within a sustained 3.0 W thermal budget.",
-      "Reduced per-token energy draw by 1,000× compared to a discrete desktop GPU baseline.",
-      "Maintained within 0.8% perplexity parity on distilled 1B-parameter edge transformers.",
+      "Top-starred public repository on GitHub (8 stars, 2 forks).",
+      "Actively maintained with recent updates pushed in December 2026.",
+      "Bridges applied AI modeling with quantitative actuarial risk engineering.",
     ],
     metrics: [
-      { label: "POWER ENVELOPE", value: "3.0 W" },
-      { label: "PEAK COMPUTE", value: "40 TOPS" },
-      { label: "PRECISION", value: "INT4 / INT8" },
-      { label: "HOST LINK", value: "PCIe / SPI" },
+      { label: "GITHUB STARS", value: "8" },
+      { label: "FORKS", value: "2" },
+      { label: "PRIMARY LANG", value: "Python" },
+      { label: "DOMAIN", value: "Risk AI" },
     ],
   },
   {
-    slug: "aurora-swarm",
+    slug: "ai-snort-ids",
     code: "MISSION 002",
-    title: "AURORA SWARM",
+    title: "AI-SNORT IDS",
     summary:
-      "Twelve drones, one hive mind. Onboard vision and mesh radio coordinate without a ground station.",
-    chips: ["PCB", "SLAM", "MARL", "LoRa"],
-    accent: "vi",
-    year: "2025",
-    status: "FIELD DEPLOYED",
-    role: "Autonomy & Avionics Engineer",
-    overview:
-      "AURORA SWARM enables GPS-denied search and environmental mapping across twelve cooperative micro-UAVs. Every node runs visual-inertial SLAM and decentralized multi-agent reinforcement learning locally, synchronizing topology over low-latency sub-GHz LoRa mesh packets.",
-    architecture: [
-      "Custom 6-layer flight-controller PCB integrating dual IMUs, stereo global-shutter cameras, and LoRa transceiver.",
-      "Onboard visual-inertial odometry running at 60 Hz inside a tightly constrained RTOS scheduler.",
-      "Decentralized MARL collision-avoidance policy distilled from 10M parallel simulation episodes.",
-      "Self-healing TDMA mesh protocol tolerating up to 40% packet drop or node failure.",
-    ],
-    outcomes: [
-      "Completed autonomous canopy mapping missions with zero ground-station intervention.",
-      "Sub-18 ms peer-to-peer consensus convergence across a 12-vehicle formation.",
-      "Survived high-wind ridge trials above the Rift Valley escarpment.",
-    ],
-    metrics: [
-      { label: "FLEET SIZE", value: "12 UAVs" },
-      { label: "VIO LOOP", value: "60 Hz" },
-      { label: "MESH LATENCY", value: "18 ms" },
-      { label: "LINK BAND", value: "LoRa 915" },
-    ],
-  },
-  {
-    slug: "synapse-glove",
-    code: "MISSION 003",
-    title: "SYNAPSE GLOVE",
-    summary:
-      "A haptic wearable that translates sign language to speech in real time, on a coin-sized neural co-processor.",
-    chips: ["Flex-PCB", "TinyML", "BLE"],
+      "Real-time Intrusion Detection System pairing AI anomaly detection with Snort signature analysis to catch malicious network traffic.",
+    chips: ["Python", "Snort", "IDS", "Anomaly ML"],
     accent: "or",
     year: "2025",
-    status: "PROTOTYPE V3",
-    role: "Hardware & Embedded ML Engineer",
+    status: "SHIPPED · ★ 5",
+    role: "Creator · Security & ML Systems",
+    language: "Python",
+    stars: 5,
+    forks: 3,
+    repoUrl:
+      "https://github.com/NickEinstein1/Intrusion-Detection-System-IDS-using-AI-Snort",
+    category: "security",
     overview:
-      "SYNAPSE GLOVE bridges signed and spoken conversation without cloud latency or cameras. Custom flex-PCB strain and IMU ribbons capture fine finger articulation across 18 degrees of freedom and run sequence classification directly on a coin-sized neural co-processor.",
+      "A hybrid network security system uniting Snort's low-overhead signature-based packet inspection with machine learning anomaly detection models. Built to spot unauthorized access, malicious traffic patterns, and emerging cyber threats in real time.",
     architecture: [
-      "Ultra-thin polyimide flex-PCB routing differential sensor pairs over high-cycle bend knuckles.",
-      "Multi-modal TinyML temporal convolution model quantized below 180 KB flash footprint.",
-      "Low-energy BLE audio bridge with onboard haptic feedback cues for two-way confirmation.",
-      "USB-C magnetic dock and energy-aware sleep state delivering all-day battery endurance.",
+      "Dual-stage detection pipeline pairing Snort packet signatures with ML anomaly classifiers.",
+      "Real-time telemetry monitoring engineered for network security and threat response workflows.",
+      "Python orchestration layer connecting traffic features to automated alert triage.",
     ],
     outcomes: [
-      "End-to-end gesture-to-speech latency under 45 ms fully offline.",
-      "96.4% top-1 accuracy across continuous conversational vocabulary tests.",
-      "Washable modular sleeve architecture built for repairability and low BOM cost.",
+      "Second highest-starred project on NickEinstein1 (5 stars, 3 forks).",
+      "Combines deterministic signature rules with adaptive statistical anomaly detection.",
+      "Strong systems-level bridge between packet-level inspection and applied AI.",
     ],
     metrics: [
-      { label: "LATENCY", value: "< 45 ms" },
-      { label: "MODEL SIZE", value: "176 KB" },
-      { label: "DOF SENSING", value: "18 axes" },
-      { label: "ACCURACY", value: "96.4%" },
+      { label: "GITHUB STARS", value: "5" },
+      { label: "FORKS", value: "3" },
+      { label: "PRIMARY LANG", value: "Python" },
+      { label: "ENGINE", value: "Snort + ML" },
     ],
   },
   {
-    slug: "helios",
-    code: "MISSION 004",
-    title: "HELIOS",
+    slug: "tunda",
+    code: "MISSION 003",
+    title: "TUNDA",
     summary:
-      "A self-learning solar tracker. Reinforcement learning trained in sim, deployed on a custom motor-driver board.",
-    chips: ["RL", "GaN", "sim2real"],
-    accent: "cy",
-    year: "2024",
-    status: "PRODUCTION",
-    role: "Control Systems & Power Electronics",
+      "Empathetic Voice Companion (CARE_SOL_AI) combining Whisper speech recognition, prosody/emotion detection, Piper TTS, and memory.",
+    chips: ["Python", "Whisper", "Piper TTS", "Multimodal"],
+    accent: "vi",
+    year: "2026",
+    status: "ACTIVE · ★ 4",
+    role: "Creator · Conversational & Audio AI",
+    language: "Python",
+    stars: 4,
+    forks: 3,
+    repoUrl: "https://github.com/NickEinstein1/TUNDA",
+    category: "ai",
     overview:
-      "HELIOS maximizes photovoltaic harvest across unpredictable equatorial cloud fronts. Rather than following static astronomical tables, its PPO policy balances irradiance gradients against actuator energy cost and wind loading on a high-efficiency GaN motor-driver board.",
+      "TUNDA (CARE_SOL_AI) is a multimodal empathetic voice companion designed around real-time audio pipelines — integrating Whisper speech-to-text, prosody and emotion classification, conversational memory, and local Piper neural TTS synthesis.",
     architecture: [
-      "Dual-axis brushless actuator board powered by GaN half-bridges with 97.8% conversion efficiency.",
-      "Custom sky-dome photodiode ring providing diffuse vs. direct irradiance vectors.",
-      "Domain-randomized PPO controller trained in physics sim with wind-gust and sensor-drift noise.",
-      "Embedded fault protection with autonomous stow posture during high-gust alerts.",
+      "End-to-end audio loop combining Whisper speech recognition with low-latency Piper TTS output.",
+      "Affective computing layer extracting prosody cues and emotion classification across turns.",
+      "Persistent conversation memory enabling context-aware empathetic dialogue.",
     ],
     outcomes: [
-      "Increased daily energy harvest by +28% over fixed-tilt arrays during broken-cloud seasons.",
-      "Cut parasitic actuator draw by 61% relative to greedy sun-tracking firmware.",
-      "Over 18 months of uninterrupted outdoor operation under equatorial UV cycles.",
+      "4 stars and 3 forks on GitHub — top-tier community engagement on the profile.",
+      "Demonstrates practical integration of local-first speech and emotion inference pipelines.",
+      "Actively updated through December 2026.",
     ],
     metrics: [
-      { label: "HARVEST GAIN", value: "+28%" },
-      { label: "BRIDGE EFF.", value: "97.8%" },
-      { label: "ACTUATOR SAVE", value: "61%" },
-      { label: "UPTIME", value: "18+ mo" },
+      { label: "GITHUB STARS", value: "4" },
+      { label: "FORKS", value: "3" },
+      { label: "PRIMARY LANG", value: "Python" },
+      { label: "MODALITY", value: "Voice AI" },
     ],
+  },
+  {
+    slug: "scrapper-enricher",
+    code: "MISSION 004",
+    title: "SCRAPPER-ENRICHER",
+    summary:
+      "Multi-agent CrewAI pipeline that discovers, geocodes, validates, and persists structured data to Supabase via a live MCP server.",
+    chips: ["Python", "CrewAI", "MCP", "Supabase"],
+    accent: "cy",
+    year: "2026",
+    status: "ACTIVE · ★ 4",
+    role: "Creator · Agentic Infrastructure",
+    language: "Python",
+    stars: 4,
+    forks: 0,
+    repoUrl: "https://github.com/NickEinstein1/Scrapper-Enricher",
+    category: "ai",
+    overview:
+      "An automated multi-agent orchestration system powered by CrewAI connected directly to Postgres/Supabase through a live Model Context Protocol (MCP) server — turning raw web sources into geocoded, validated, persistent records.",
+    architecture: [
+      "Specialized CrewAI agent fleet handling discovery, extraction, geocoding, and verification stages.",
+      "Live MCP server tool boundary connecting autonomous agents directly to Supabase/Postgres.",
+      "Batch-processing pipeline engineered for repeatable, validated data enrichment.",
+    ],
+    outcomes: [
+      "4 stars on GitHub with end-to-end autonomous agent-to-database wiring.",
+      "Showcases production-oriented MCP protocol integration and multi-agent orchestration.",
+    ],
+    metrics: [
+      { label: "GITHUB STARS", value: "4" },
+      { label: "FORKS", value: "0" },
+      { label: "PRIMARY LANG", value: "Python" },
+      { label: "PROTOCOL", value: "MCP" },
+    ],
+  },
+  {
+    slug: "prosopo",
+    code: "MISSION 005",
+    title: "PROSOPO",
+    summary:
+      "High-speed fairness-aware computer vision and facial recognition system focused on accuracy, embeddings, and bias mitigation.",
+    chips: ["Python", "Computer Vision", "VLM", "Fairness"],
+    accent: "vi",
+    year: "2026",
+    status: "ACTIVE · ★ 2",
+    role: "Creator · Vision & Responsible AI",
+    language: "Python",
+    stars: 2,
+    forks: 1,
+    repoUrl: "https://github.com/NickEinstein1/PROSOPO",
+    category: "vision",
+    overview:
+      "PROSOPO is a facial recognition and analysis system engineered for speed, accuracy, and demographic fairness — combining detection/embedding pipelines with bias mitigation and vision-language model techniques.",
+    architecture: [
+      "Fast detection and face-embedding extraction pipeline built for real-time visual analysis.",
+      "Fairness-aware evaluation and bias-mitigation layers designed for equitable recognition performance.",
+      "Vision-language integration supporting richer facial analysis workflows.",
+    ],
+    outcomes: [
+      "2 stars and 1 fork on GitHub, actively pushed in late December 2026.",
+      "Highlights real-time perception engineering paired with responsible AI evaluation.",
+    ],
+    metrics: [
+      { label: "GITHUB STARS", value: "2" },
+      { label: "FORKS", value: "1" },
+      { label: "PRIMARY LANG", value: "Python" },
+      { label: "DOMAIN", value: "Vision AI" },
+    ],
+  },
+  {
+    slug: "low-level-c-systems",
+    code: "MISSION 006",
+    title: "LOW-LEVEL C",
+    summary:
+      "Systems programming repository in C exploring direct memory layout, pointers, compilation, and close-to-hardware execution.",
+    chips: ["C", "Hardware", "Memory", "POSIX"],
+    accent: "or",
+    year: "2024",
+    status: "CORE · ★ 1",
+    role: "Systems Programmer",
+    language: "C",
+    stars: 1,
+    forks: 0,
+    repoUrl: "https://github.com/NickEinstein1/alx-low_level_programming",
+    category: "systems",
+    overview:
+      "The closest foundation to silicon and computer hardware on NickEinstein1 — low-level C programming covering direct memory management, pointer arithmetic, data structures, and system interfaces that sit right above the machine.",
+    architecture: [
+      "Manual memory allocation, pointer mechanics, and bit-level data manipulation in C.",
+      "Compilation, linking, and static/dynamic library fundamentals close to the hardware ABI.",
+      "Companion repositories include custom UNIX shell (simple_shell) and libc printf() implementations.",
+    ],
+    outcomes: [
+      "Forms the bare-metal systems foundation behind real-time security, vision, and audio engineering.",
+      "Paired with standalone C systems builds: simple_shell and _printf.",
+    ],
+    metrics: [
+      { label: "GITHUB STARS", value: "1" },
+      { label: "FORKS", value: "0" },
+      { label: "PRIMARY LANG", value: "C" },
+      { label: "LAYER", value: "Systems" },
+    ],
+  },
+];
+
+export const RELATED_REPOS: RelatedRepo[] = [
+  {
+    name: "L-F",
+    stars: 3,
+    language: "Python",
+    description:
+      "AI-native recovery operating system for physical goods, electronics, documents, and high-value assets.",
+    repoUrl: "https://github.com/NickEinstein1/L-F",
+  },
+  {
+    name: "HEALTHCARE_SYSTEM",
+    stars: 2,
+    language: "HTML",
+    description:
+      "Multimodal clinical AI & interoperable EHR architecture built around FHIR/HL7 standards.",
+    repoUrl: "https://github.com/NickEinstein1/HEALTHCARE_SYSTEM",
+  },
+  {
+    name: "simple_shell",
+    stars: 1,
+    language: "C",
+    description: "Custom UNIX command-line interpreter written from scratch in C.",
+    repoUrl: "https://github.com/NickEinstein1/simple_shell",
+  },
+  {
+    name: "printf",
+    stars: 1,
+    language: "C",
+    description:
+      "Team reimplementation of the C standard library printf() function with variadic arguments.",
+    repoUrl: "https://github.com/NickEinstein1/printf",
+  },
+  {
+    name: "SALUS",
+    stars: 1,
+    language: "Python",
+    description: "Workflow-integrated security platform focused on proactive engineering defense.",
+    repoUrl: "https://github.com/NickEinstein1/SALUS",
+    liveUrl: "https://salus-tau.vercel.app",
+  },
+  {
+    name: "CAMPUS_ROUTE_PLANNER",
+    stars: 1,
+    language: "JavaScript",
+    description:
+      "Graph pathfinding visualizer using Dijkstra's algorithm and a priority queue.",
+    repoUrl: "https://github.com/NickEinstein1/CAMPUS_ROUTE_PLANNER",
+    liveUrl: "https://campus-route-planner.vercel.app",
   },
 ];
 
 export const STATS: StatItem[] = [
-  { value: "40+", label: "BOARDS TAPED OUT" },
-  { value: "12", label: "MODELS AT THE EDGE" },
-  { value: "1000×", label: "ENERGY SAVED VS GPU" },
+  { value: "30", label: "PUBLIC GITHUB REPOS" },
+  { value: "8★", label: "TOP REPO (CATIA)" },
+  { value: "C / PY", label: "HARDWARE × AI STACK" },
   { value: "∞", label: "CURIOSITY" },
 ];
 
 export const TECH_STACK: string[] = [
-  "VERILOG",
+  "C",
+  "PYTHON",
   "PYTORCH",
-  "KICAD",
-  "TENSORRT",
+  "SNORT",
+  "WHISPER",
+  "PIPER TTS",
+  "CREWAI",
+  "MCP",
+  "VERILOG",
   "RISC-V",
-  "CUDA",
-  "ALTIUM",
-  "ONNX",
-  "ROS 2",
-  "C++",
-  "RUST",
-  "VIVADO",
+  "TYPESCRIPT",
+  "NEXT.JS",
 ];
 
 export const SCROLL_CAPTIONS: ScrollCaption[] = [
