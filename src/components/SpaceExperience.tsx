@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import {
   AI_ITEMS,
   GITHUB_PROFILE_URL,
@@ -297,16 +297,9 @@ export function SpaceExperience() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="id">{mission.code}</div>
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--dim)]">
-                      <span className="inline-flex items-center gap-1 text-[var(--cy)]">
-                        <Star className="h-3 w-3" />
-                        {mission.stars}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <GitFork className="h-3 w-3" />
-                        {mission.forks}
-                      </span>
-                    </div>
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cy)] uppercase">
+                      {mission.language}
+                    </span>
                   </div>
                   <h5>
                     <a
@@ -370,10 +363,6 @@ export function SpaceExperience() {
                       >
                         {repo.name}
                       </a>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[var(--cy)]">
-                        <Star className="h-3 w-3" />
-                        {repo.stars}
-                      </span>
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">
                       {repo.description}

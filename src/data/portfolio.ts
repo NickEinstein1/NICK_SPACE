@@ -28,8 +28,6 @@ export interface Mission {
   status: string;
   role: string;
   language: string;
-  stars: number;
-  forks: number;
   repoUrl: string;
   liveUrl?: string;
   category: "ai" | "security" | "vision" | "systems";
@@ -41,7 +39,6 @@ export interface Mission {
 
 export interface RelatedRepo {
   name: string;
-  stars: number;
   language: string;
   description: string;
   repoUrl: string;
@@ -137,28 +134,26 @@ export const MISSIONS: Mission[] = [
     chips: ["Python", "Catastrophe AI", "ML", "Climate Risk"],
     accent: "cy",
     year: "2026",
-    status: "ACTIVE · ★ 8",
+    status: "ACTIVE",
     role: "Creator · AI & Risk Modeling",
     language: "Python",
-    stars: 8,
-    forks: 2,
     repoUrl: "https://github.com/NickEinstein1/CATIA",
     category: "ai",
     overview:
-      "CATIA is the highest-starred repository on NickEinstein1 — a catastrophe AI platform combining machine learning, actuarial science, and risk analysis to evaluate natural hazards such as hurricanes, floods, and wildfires alongside their financial impact and mitigation strategies.",
+      "CATIA is a catastrophe AI platform combining machine learning, actuarial science, and risk analysis to evaluate natural hazards such as hurricanes, floods, and wildfires alongside their financial impact and mitigation strategies.",
     architecture: [
       "Python-based catastrophe modeling pipeline integrating hazard analytics with financial risk quantification.",
       "AI and ML modules focused on disaster risk management, climate-tech assessment, and scenario evaluation.",
       "Designed for transparent mitigation strategy analysis across hurricanes, floods, and wildfires.",
     ],
     outcomes: [
-      "Top-starred public repository on GitHub (8 stars, 2 forks).",
+      "Open-source catastrophe AI system published on GitHub.",
       "Actively maintained with recent updates pushed in December 2026.",
       "Bridges applied AI modeling with quantitative actuarial risk engineering.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "8" },
-      { label: "FORKS", value: "2" },
+      { label: "STATUS", value: "Active" },
+      { label: "YEAR", value: "2026" },
       { label: "PRIMARY LANG", value: "Python" },
       { label: "DOMAIN", value: "Risk AI" },
     ],
@@ -172,11 +167,9 @@ export const MISSIONS: Mission[] = [
     chips: ["Python", "Snort", "IDS", "Anomaly ML"],
     accent: "or",
     year: "2025",
-    status: "SHIPPED · ★ 5",
+    status: "SHIPPED",
     role: "Creator · Security & ML Systems",
     language: "Python",
-    stars: 5,
-    forks: 3,
     repoUrl:
       "https://github.com/NickEinstein1/Intrusion-Detection-System-IDS-using-AI-Snort",
     category: "security",
@@ -188,13 +181,13 @@ export const MISSIONS: Mission[] = [
       "Python orchestration layer connecting traffic features to automated alert triage.",
     ],
     outcomes: [
-      "Second highest-starred project on NickEinstein1 (5 stars, 3 forks).",
+      "Open-source hybrid IDS published on GitHub.",
       "Combines deterministic signature rules with adaptive statistical anomaly detection.",
       "Strong systems-level bridge between packet-level inspection and applied AI.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "5" },
-      { label: "FORKS", value: "3" },
+      { label: "STATUS", value: "Shipped" },
+      { label: "YEAR", value: "2025" },
       { label: "PRIMARY LANG", value: "Python" },
       { label: "ENGINE", value: "Snort + ML" },
     ],
@@ -208,11 +201,9 @@ export const MISSIONS: Mission[] = [
     chips: ["Python", "Whisper", "Piper TTS", "Multimodal"],
     accent: "vi",
     year: "2026",
-    status: "ACTIVE · ★ 4",
+    status: "ACTIVE",
     role: "Creator · Conversational & Audio AI",
     language: "Python",
-    stars: 4,
-    forks: 3,
     repoUrl: "https://github.com/NickEinstein1/TUNDA",
     category: "ai",
     overview:
@@ -223,13 +214,13 @@ export const MISSIONS: Mission[] = [
       "Persistent conversation memory enabling context-aware empathetic dialogue.",
     ],
     outcomes: [
-      "4 stars and 3 forks on GitHub — top-tier community engagement on the profile.",
+      "Open-source voice AI companion published on GitHub.",
       "Demonstrates practical integration of local-first speech and emotion inference pipelines.",
       "Actively updated through December 2026.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "4" },
-      { label: "FORKS", value: "3" },
+      { label: "STATUS", value: "Active" },
+      { label: "YEAR", value: "2026" },
       { label: "PRIMARY LANG", value: "Python" },
       { label: "MODALITY", value: "Voice AI" },
     ],
@@ -243,11 +234,9 @@ export const MISSIONS: Mission[] = [
     chips: ["Python", "CrewAI", "MCP", "Supabase"],
     accent: "cy",
     year: "2026",
-    status: "ACTIVE · ★ 4",
+    status: "ACTIVE",
     role: "Creator · Agentic Infrastructure",
     language: "Python",
-    stars: 4,
-    forks: 0,
     repoUrl: "https://github.com/NickEinstein1/Scrapper-Enricher",
     category: "ai",
     overview:
@@ -258,12 +247,12 @@ export const MISSIONS: Mission[] = [
       "Batch-processing pipeline engineered for repeatable, validated data enrichment.",
     ],
     outcomes: [
-      "4 stars on GitHub with end-to-end autonomous agent-to-database wiring.",
+      "End-to-end autonomous agent-to-database wiring published on GitHub.",
       "Showcases production-oriented MCP protocol integration and multi-agent orchestration.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "4" },
-      { label: "FORKS", value: "0" },
+      { label: "STATUS", value: "Active" },
+      { label: "YEAR", value: "2026" },
       { label: "PRIMARY LANG", value: "Python" },
       { label: "PROTOCOL", value: "MCP" },
     ],
@@ -277,11 +266,9 @@ export const MISSIONS: Mission[] = [
     chips: ["Python", "Computer Vision", "VLM", "Fairness"],
     accent: "vi",
     year: "2026",
-    status: "ACTIVE · ★ 2",
+    status: "ACTIVE",
     role: "Creator · Vision & Responsible AI",
     language: "Python",
-    stars: 2,
-    forks: 1,
     repoUrl: "https://github.com/NickEinstein1/PROSOPO",
     category: "vision",
     overview:
@@ -292,12 +279,12 @@ export const MISSIONS: Mission[] = [
       "Vision-language integration supporting richer facial analysis workflows.",
     ],
     outcomes: [
-      "2 stars and 1 fork on GitHub, actively pushed in late December 2026.",
+      "Actively updated computer vision repository pushed in late December 2026.",
       "Highlights real-time perception engineering paired with responsible AI evaluation.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "2" },
-      { label: "FORKS", value: "1" },
+      { label: "STATUS", value: "Active" },
+      { label: "YEAR", value: "2026" },
       { label: "PRIMARY LANG", value: "Python" },
       { label: "DOMAIN", value: "Vision AI" },
     ],
@@ -311,11 +298,9 @@ export const MISSIONS: Mission[] = [
     chips: ["C", "Hardware", "Memory", "POSIX"],
     accent: "or",
     year: "2024",
-    status: "CORE · ★ 1",
+    status: "CORE",
     role: "C Developer",
     language: "C",
-    stars: 1,
-    forks: 0,
     repoUrl: "https://github.com/NickEinstein1/alx-low_level_programming",
     category: "systems",
     overview:
@@ -330,8 +315,8 @@ export const MISSIONS: Mission[] = [
       "Paired with standalone C builds: simple_shell and _printf.",
     ],
     metrics: [
-      { label: "GITHUB STARS", value: "1" },
-      { label: "FORKS", value: "0" },
+      { label: "STATUS", value: "Core" },
+      { label: "YEAR", value: "2024" },
       { label: "PRIMARY LANG", value: "C" },
       { label: "LAYER", value: "C Portfolio" },
     ],
@@ -341,7 +326,6 @@ export const MISSIONS: Mission[] = [
 export const RELATED_REPOS: RelatedRepo[] = [
   {
     name: "L-F",
-    stars: 3,
     language: "Python",
     description:
       "AI-native recovery operating system for physical goods, electronics, documents, and high-value assets.",
@@ -349,7 +333,6 @@ export const RELATED_REPOS: RelatedRepo[] = [
   },
   {
     name: "HEALTHCARE_SYSTEM",
-    stars: 2,
     language: "HTML",
     description:
       "Multimodal clinical AI & interoperable EHR architecture built around FHIR/HL7 standards.",
@@ -357,14 +340,12 @@ export const RELATED_REPOS: RelatedRepo[] = [
   },
   {
     name: "simple_shell",
-    stars: 1,
     language: "C",
     description: "Custom UNIX command-line interpreter written from scratch in C.",
     repoUrl: "https://github.com/NickEinstein1/simple_shell",
   },
   {
     name: "printf",
-    stars: 1,
     language: "C",
     description:
       "Team reimplementation of the C standard library printf() function with variadic arguments.",
@@ -372,7 +353,6 @@ export const RELATED_REPOS: RelatedRepo[] = [
   },
   {
     name: "SALUS",
-    stars: 1,
     language: "Python",
     description: "Workflow-integrated security platform focused on proactive engineering defense.",
     repoUrl: "https://github.com/NickEinstein1/SALUS",
@@ -380,7 +360,6 @@ export const RELATED_REPOS: RelatedRepo[] = [
   },
   {
     name: "CAMPUS_ROUTE_PLANNER",
-    stars: 1,
     language: "JavaScript",
     description:
       "Graph pathfinding visualizer using Dijkstra's algorithm and a priority queue.",
@@ -391,7 +370,7 @@ export const RELATED_REPOS: RelatedRepo[] = [
 
 export const STATS: StatItem[] = [
   { value: "30", label: "PUBLIC GITHUB REPOS" },
-  { value: "8★", label: "TOP REPO (CATIA)" },
+  { value: "6", label: "FEATURED MISSIONS" },
   { value: "C / PY", label: "HARDWARE × AI STACK" },
   { value: "∞", label: "CURIOSITY" },
 ];
