@@ -1,0 +1,351 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import {
+  AI_ITEMS,
+  HARDWARE_ITEMS,
+  MISSIONS,
+  ORIGIN_CARDS,
+  SCROLL_CAPTIONS,
+  STATS,
+  TECH_STACK,
+} from "@/data/portfolio";
+import { mountSpaceEngine } from "@/lib/space-engine";
+import { BinaryPortrait } from "@/components/BinaryPortrait";
+import { ContactForm } from "@/components/ContactForm";
+import { Reveal } from "@/components/Reveal";
+import { TiltCard } from "@/components/TiltCard";
+
+export function SpaceExperience() {
+  useEffect(() => {
+    const cleanup = mountSpaceEngine();
+    return cleanup;
+  }, []);
+
+  return (
+    <>
+      <canvas id="c" />
+      <div className="vig" />
+      <div id="veil" />
+
+      <div id="svWrap">
+        <BinaryPortrait id="svArt" autoObserve={false} />
+      </div>
+
+      <div id="code">
+        <header>
+          <span>LIVE SOURCE · GALAXY &amp; FLIGHT DYNAMICS</span>
+          <span id="cmeta">REAL UNITS</span>
+        </header>
+        <div id="cbody">
+          <pre id="cpre" />
+        </div>
+        <div id="clive" />
+      </div>
+
+      <div id="ap">
+        <button id="apPlay" type="button" title="Pause / resume autopilot">
+          ⏸
+        </button>
+        <div id="apInfo">
+          <small id="apLbl">LAUNCH SEQUENCE</small>
+          <div id="apBar">
+            <i id="apFill" />
+          </div>
+        </div>
+        <button id="apCode" type="button" title="Show the live source">
+          &lt;/&gt;
+        </button>
+        <button id="apSpd" type="button" title="Speed">
+          1×
+        </button>
+        <button id="apNext" type="button" title="Next chapter">
+          ⏭
+        </button>
+      </div>
+
+      <canvas id="ck" />
+
+      <div id="sub">
+        <small>CAPTAIN KAEL ORION · TRANSMISSION</small>
+        <span id="subt" />
+      </div>
+
+      <button id="vbtn" type="button">
+        🔊 HEAR THE CAPTAIN
+      </button>
+
+      <div id="stag">
+        <small>KO-1 · NEURON-CLASS STARSHIP</small>
+        <b>Hardware × Intelligence vessel</b>
+        <span>Standing by above the Andromeda Galaxy…</span>
+      </div>
+
+      <div id="tag">
+        <b>NAIROBI, KENYA</b>
+        1.2864° S · 36.8172° E · 1,795 M
+      </div>
+
+      <div id="tag2">
+        <b>SILICON VALLEY, CALIFORNIA</b>
+        37.3861° N · 122.0839° W · BUILDING HERE
+      </div>
+
+      <div className="hud">
+        <Link href="#home">
+          <b>KAEL ORION</b> // HW × AI
+        </Link>
+        <span id="dist">2,537,000 LY</span>
+      </div>
+
+      <div className="bar">
+        <i id="bar" />
+      </div>
+
+      <div className="scroll" id="hint">
+        SCROLL TO TRAVEL
+      </div>
+
+      {SCROLL_CAPTIONS.map((cap, i) => {
+        const dataProps: Record<string, string> = {
+          [`data-${cap.attr}`]: `${cap.range[0]},${cap.range[1]}`,
+        };
+        return (
+          <div
+            key={`${cap.attr}-${i}`}
+            className={`cap ${cap.low ? "low" : ""}`.trim()}
+            {...dataProps}
+          >
+            <div>
+              <small>{cap.eyebrow}</small>
+              <h2>
+                {cap.headingLines.map((line, li) => (
+                  <span key={line}>
+                    {line}
+                    {li < cap.headingLines.length - 1 && <br />}
+                  </span>
+                ))}
+              </h2>
+              <p>{cap.body}</p>
+            </div>
+          </div>
+        );
+      })}
+
+      <div id="spacer" />
+
+      <main className="portfolio-main">
+        <section className="portfolio-section hero" id="home">
+          <div className="hl">
+            <small>▲ TRANSMISSION RECEIVED · LANDING COMPLETE</small>
+            <h1>
+              KAEL
+              <br />
+              ORION
+            </h1>
+            <p>
+              Hardware engineer. AI engineer.{" "}
+              <em>
+                I build the chips that think and the models that fit inside them.
+              </em>
+            </p>
+            <div className="btns">
+              <a className="btn" href="#work">
+                Explore missions
+              </a>
+              <a className="btn alt" href="#descent">
+                Who I am ↓
+              </a>
+              <a className="btn" href="#contact">
+                Open channel
+              </a>
+            </div>
+          </div>
+          <BinaryPortrait id="heroArt" autoObserve />
+        </section>
+
+        <div id="descent" style={{ height: "560vh" }} />
+        <div id="path" style={{ height: "520vh" }} />
+        <div id="wormhole" style={{ height: "640vh" }} />
+
+        <section className="portfolio-section" id="origin">
+          <h3 className="t">{"// 00 · Origin"}</h3>
+          <Reveal>
+            <h2 className="s">
+              Born in the Silicon Savannah.
+              <br />
+              Building in Silicon Valley.
+            </h2>
+          </Reveal>
+
+          <Reveal>
+            <figure className="idc">
+              <img
+                src="/images/captain-full.jpg"
+                alt="Captain Kael Orion, full frame"
+                width={1400}
+                height={1400}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span>CAPTAIN · KO-1</span>
+                <span>FULL FRAME · 1400 × 1400 PX</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal className="card-grid">
+            {ORIGIN_CARDS.map((card) => (
+              <TiltCard key={card.id}>
+                <div>
+                  <div className="id">{card.label}</div>
+                  <h5>{card.title}</h5>
+                  <p>{card.description}</p>
+                </div>
+                <div className="chips">
+                  {card.chips.map((chip) => (
+                    <span key={chip}>{chip}</span>
+                  ))}
+                </div>
+              </TiltCard>
+            ))}
+          </Reveal>
+        </section>
+
+        <section className="portfolio-section" id="duality">
+          <h3 className="t">{"// 01 · Dual core"}</h3>
+          <Reveal>
+            <h2 className="s">
+              Two disciplines.
+              <br />
+              One nervous system.
+            </h2>
+          </Reveal>
+
+          <Reveal className="duo">
+            <div className="pane">
+              <div className="k">SILICON</div>
+              <h4>Hardware</h4>
+              <ul>
+                {HARDWARE_ITEMS.map((item) => (
+                  <li key={item.name}>
+                    {item.name}
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="core" aria-hidden="true">
+              <i />
+            </div>
+
+            <div className="pane ai">
+              <div className="k">SYNAPSE</div>
+              <h4>AI Engineering</h4>
+              <ul>
+                {AI_ITEMS.map((item) => (
+                  <li key={item.name}>
+                    {item.name}
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="portfolio-section" id="work">
+          <h3 className="t">{"// 02 · Missions"}</h3>
+          <Reveal>
+            <h2 className="s">
+              Things that
+              <br />
+              shouldn’t exist yet.
+            </h2>
+          </Reveal>
+
+          <Reveal className="card-grid">
+            {MISSIONS.map((mission) => (
+              <TiltCard key={mission.slug} href={`/missions/${mission.slug}`}>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="id">{mission.code}</div>
+                    <ArrowUpRight className="h-4 w-4 text-[var(--cy)] opacity-75" />
+                  </div>
+                  <h5>{mission.title}</h5>
+                  <p>{mission.summary}</p>
+                </div>
+                <div>
+                  <div className="chips">
+                    {mission.chips.map((chip) => (
+                      <span key={chip}>{chip}</span>
+                    ))}
+                  </div>
+                  <div className="mt-4 font-mono text-[10px] tracking-[0.2em] text-[var(--dim)]">
+                    VIEW DOSSIER →
+                  </div>
+                </div>
+              </TiltCard>
+            ))}
+          </Reveal>
+        </section>
+
+        <section className="portfolio-section" id="stats">
+          <h3 className="t">{"// 03 · Telemetry"}</h3>
+          <Reveal className="stat">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                {stat.value}
+                <small>{stat.label}</small>
+              </div>
+            ))}
+          </Reveal>
+        </section>
+
+        <div className="mq" aria-label="Technology stack">
+          <div>
+            {[...TECH_STACK, ...TECH_STACK].map((tech, idx) => (
+              <span key={`${tech}-${idx}`}>
+                <b>◆</b>
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <section className="portfolio-section end" id="contact">
+          <h3 className="t">{"// 04 · Open channel"}</h3>
+          <Reveal>
+            <h2>
+              Let’s build
+              <br />
+              the impossible.
+            </h2>
+          </Reveal>
+          <Reveal>
+            <div className="term">
+              <b>$</b> ping kael.orion
+              <br />
+              &gt; 64 bytes · latency <i>0.8 ms</i>
+              <br />
+              &gt; status: <b>accepting new missions</b>
+            </div>
+          </Reveal>
+
+          <ContactForm />
+        </section>
+      </main>
+
+      <footer className="portfolio-footer">
+        <button id="loop" type="button" className="btn alt mb-5">
+          ↺ Return to Andromeda
+        </button>
+        <br />© 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
+      </footer>
+    </>
+  );
+}
