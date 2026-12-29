@@ -436,7 +436,7 @@ export const STATS: StatItem[] = [
   { value: "40+", label: "BOARDS TAPED OUT" },
   { value: "12", label: "MODELS AT THE EDGE" },
   { value: "30", label: "PUBLIC GITHUB REPOS" },
-  { value: "3", label: "ZENODO PUBLICATIONS" },
+  { value: "3", label: "PUBLICATIONS" },
   { value: "∞", label: "CURIOSITY" },
 ];
 
