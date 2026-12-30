@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(100),
-  email: z.string().trim().email("Enter a valid email address."),
+  email: z.string().trim().pipe(z.email("Enter a valid email address.")),
   mission: z.string().trim().max(120).optional().default("General inquiry"),
   message: z
     .string()
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error: "Validation failed.",
-        issues: parsed.error.flatten().fieldErrors,
+        issues: z.flattenError(parsed.error).fieldErrors,
       },
       { status: 422 }
     );
