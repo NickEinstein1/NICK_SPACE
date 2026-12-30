@@ -17,11 +17,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KAEL ORION — Silicon × Intelligence",
+  title: "Nick Karanu — Silicon × Intelligence",
   description:
     "Hardware engineer. AI engineer. I build the chips that think and the models that fit inside them. Born in Nairobi, building in Silicon Valley.",
   openGraph: {
-    title: "KAEL ORION — Silicon × Intelligence",
+    title: "Nick Karanu — Silicon × Intelligence",
     description:
       "Interactive spaceflight portfolio spanning FPGA/RTL silicon design, embedded AI, and autonomous hardware systems.",
     type: "website",

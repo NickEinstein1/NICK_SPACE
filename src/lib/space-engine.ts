@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* eslint-disable */
-// Ported from KAEL ORION interactive Canvas 2D spaceflight, physics & cockpit engine.
+// Ported from Nick Karanu interactive Canvas 2D spaceflight, physics & cockpit engine.
 // All assets load from cached /public/images and /public/textures files.
 // Every listener uses an AbortController signal so React unmount/StrictMode cleans up completely.
 
@@ -434,7 +434,7 @@ const ck=document.getElementById('ck'),kx=ck.getContext('2d'),sub=document.getEl
 const CAPIMG=new Image(),capC=document.createElement('canvas'),cx2=capC.getContext('2d');capC.width=1024;capC.height=1024;
 let SKIN=[90,58,44];CAPIMG.onload=()=>{const t=document.createElement('canvas');t.width=t.height=1024;const x=t.getContext('2d');x.drawImage(CAPIMG,0,0);const d=x.getImageData(370,472,16,16).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}SKIN=[r/256,g/256,b/256]};
 CAPIMG.src="/images/captain-cockpit.webp";
-const SUBL='Captain Kael Orion of the KO-1. Hello — welcome to the world where space is quantifiable.',SAY='Captain Kael Orion of the K O one. Hello. Welcome to the world where space is quantifiable.';
+const SUBL='Captain Nick Karanu of the KO-1. Hello — welcome to the world where space is quantifiable.',SAY='Captain Nick Karanu of the K O one. Hello. Welcome to the world where space is quantifiable.';
 let introT=0,SPK0=0,SPKEND=0,LASTB=0,MS=0,BL0=0,NBL=0;
 function speak(){SPK0=performance.now();SPKEND=SPK0+6800}
 function ckHide(){ck.style.display='none'}
@@ -510,7 +510,7 @@ function drawCockpit(t,now,ci,m,bl,sway,on,P){
   kx.save();kx.beginPath();kx.ellipse(CX,CY,RX,RY,0,0,6.283);kx.clip();
   kx.translate(800+Math.sin(t*.2)*90,430);kx.rotate(-.5);g=kx.createLinearGradient(-90,0,90,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,0)');kx.fillStyle=g;kx.fillRect(-90,-700,180,1400);kx.restore();
   kx.save();kx.beginPath();kx.ellipse(CX,CY,RX,RY,0,0,6.283);kx.clip();kx.fillStyle='rgba(77,243,255,.75)';kx.font='600 13px JetBrains Mono,monospace';
-  [['VEL 0.82c',405,215],['HDG 037°',405,237],['NAV ▸ MILKY WAY',405,259],['CAPT. KAEL ORION',1035,215],['KO-1 NEURON-CLASS',1035,237],['LINK ● LIVE',1035,259]].forEach(q=>kx.fillText(q[0],q[1],q[2]));kx.restore();
+  [['VEL 0.82c',405,215],['HDG 037°',405,237],['NAV ▸ MILKY WAY',405,259],['CAPT. NICK KARANU',1035,215],['KO-1 NEURON-CLASS',1035,237],['LINK ● LIVE',1035,259]].forEach(q=>kx.fillText(q[0],q[1],q[2]));kx.restore();
   kx.save();kx.globalAlpha*=cl(e*2-.4);kx.shadowColor='#4df3ff';kx.shadowBlur=26;kx.strokeStyle='rgba(77,243,255,.9)';kx.lineWidth=3;kx.beginPath();kx.ellipse(CX,CY,RX+14,RY+14,0,0,6.283);kx.stroke();kx.shadowBlur=0;g=kx.createLinearGradient(0,60,0,840);g.addColorStop(0,'#8ea3c4');g.addColorStop(.5,'#2b3752');g.addColorStop(1,'#0e1528');kx.strokeStyle=g;kx.lineWidth=20;kx.beginPath();kx.ellipse(CX,CY,RX+24,RY+24,0,0,6.283);kx.stroke();kx.restore();
   const bl2=Math.sin(t*4)>0?1:.25;for(const q of [[70,470,'255,60,60'],[1530,470,'70,255,120']]){const h=kx.createRadialGradient(q[0],q[1],0,q[0],q[1],50);h.addColorStop(0,`rgba(${q[2]},${bl2})`);h.addColorStop(1,`rgba(${q[2]},0)`);kx.fillStyle=h;kx.fillRect(q[0]-50,q[1]-50,100,100)}
   kx.globalAlpha=1}

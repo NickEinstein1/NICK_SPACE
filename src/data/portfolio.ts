@@ -78,7 +78,7 @@ export const GITHUB_PROFILE_URL = "https://github.com/NickEinstein1";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/nickme001";
 
 export const SITE_META = {
-  name: "KAEL ORION",
+  name: "Nick Karanu",
   role: "Hardware × AI Engineer",
   tagline: "I build the chips that think and the models that fit inside them.",
   locationOrigin: "Nairobi, Kenya · 1.2864° S · 36.8172° E · 1,795 M",

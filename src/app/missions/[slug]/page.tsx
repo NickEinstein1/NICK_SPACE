@@ -25,7 +25,7 @@ export async function generateMetadata({
   const mission = getMissionBySlug(slug);
   if (!mission) return {};
   return {
-    title: `${mission.title} (${mission.code}) — KAEL ORION`,
+    title: `${mission.title} (${mission.code}) — Nick Karanu`,
     description: mission.summary,
   };
 }
@@ -50,7 +50,7 @@ export default async function MissionDetailPage({
       <header className="hud">
         <Link href="/#work" className="inline-flex items-center gap-2 hover:text-[var(--cy)]">
           <ArrowLeft className="h-3.5 w-3.5" />
-          <b>KAEL ORION</b> // MISSIONS
+          <b>Nick Karanu</b> // MISSIONS
         </Link>
         <span>{mission.code} · {mission.year}</span>
       </header>

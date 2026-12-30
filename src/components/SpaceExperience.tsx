@@ -42,7 +42,7 @@ export function SpaceExperience() {
       <canvas id="ck" />
 
       <div id="sub">
-        <small>CAPTAIN KAEL ORION · TRANSMISSION</small>
+        <small>CAPTAIN NICK KARANU · TRANSMISSION</small>
         <span id="subt" />
       </div>
 
@@ -64,7 +64,7 @@ export function SpaceExperience() {
 
       <div className="hud">
         <Link href="#home">
-          <b>KAEL ORION</b> // HW × AI
+          <b>Nick Karanu</b> // HW × AI
         </Link>
         <span id="dist">2,537,000 LY</span>
       </div>
@@ -106,9 +106,9 @@ export function SpaceExperience() {
           <div className="hl">
             <small>▲ TRANSMISSION RECEIVED · LANDING COMPLETE</small>
             <h1>
-              KAEL
+              NICK
               <br />
-              ORION
+              KARANU
             </h1>
             <p>
               Hardware engineer. AI engineer.{" "}
@@ -173,7 +173,7 @@ export function SpaceExperience() {
             <figure className="idc">
               <img
                 src="/images/captain-full.jpg"
-                alt="Captain Kael Orion, full frame"
+                alt="Nick Karanu, full frame"
                 width={1400}
                 height={1400}
                 loading="lazy"
@@ -492,7 +492,7 @@ export function SpaceExperience() {
           </Reveal>
           <Reveal>
             <div className="term">
-              <b>$</b> ping kael.orion
+              <b>$</b> ping nick.karanu
               <br />
               &gt; 64 bytes · latency <i>0.8 ms</i>
               <br />
@@ -539,7 +539,7 @@ export function SpaceExperience() {
         <button id="loop" type="button" className="btn alt mb-5">
           ↺ Return to Andromeda
         </button>
-        <br />© 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
+        <br />© 2026 NICK KARANU · FORGED FROM STARDUST &amp; SILICON
       </footer>
     </>
   );
