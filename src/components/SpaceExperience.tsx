@@ -162,6 +162,30 @@ export function SpaceExperience() {
                 Open channel
               </a>
             </div>
+            <div className="btns" style={{ marginTop: "14px" }}>
+              <a className="btn or" href="#publications">
+                <BookOpen className="h-4 w-4" />
+                Publications
+              </a>
+              <a
+                className="btn"
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+              <a
+                className="btn"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+            </div>
           </div>
           <BinaryPortrait id="heroArt" autoObserve />
         </section>
@@ -539,34 +563,10 @@ export function SpaceExperience() {
       </main>
 
       <footer className="portfolio-footer">
-        <div className="mb-5 flex flex-wrap items-center justify-center gap-4">
-          <button id="loop" type="button" className="btn alt">
-            ↺ Return to Andromeda
-          </button>
-          <a href="#publications" className="btn or">
-            <BookOpen className="h-4 w-4" />
-            Publications
-          </a>
-          <a
-            href={GITHUB_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            <Github className="h-4 w-4" />
-            GitHub
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            <Linkedin className="h-4 w-4" />
-            LinkedIn
-          </a>
-        </div>
-        © 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
+        <button id="loop" type="button" className="btn alt mb-5">
+          ↺ Return to Andromeda
+        </button>
+        <br />© 2026 KAEL ORION · FORGED FROM STARDUST &amp; SILICON
       </footer>
     </>
   );
