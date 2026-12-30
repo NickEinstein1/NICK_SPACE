@@ -325,11 +325,9 @@ export const MISSIONS: Mission[] = [
     architecture: [
       "Manual memory allocation, pointer mechanics, and bit-level data manipulation in C.",
       "Compilation, linking, and static/dynamic library fundamentals close to the hardware ABI.",
-      "Companion repositories include custom UNIX shell (simple_shell) and libc printf() implementations.",
     ],
     outcomes: [
       "Forms the bare-metal foundation behind real-time security, vision, and audio engineering.",
-      "Paired with standalone C builds: simple_shell and _printf.",
     ],
     metrics: [
       { label: "STATUS", value: "Core" },
@@ -354,19 +352,6 @@ export const RELATED_REPOS: RelatedRepo[] = [
     description:
       "Multimodal clinical AI & interoperable EHR architecture built around FHIR/HL7 standards.",
     repoUrl: "https://github.com/NickEinstein1/HEALTHCARE_SYSTEM",
-  },
-  {
-    name: "simple_shell",
-    language: "C",
-    description: "Custom UNIX command-line interpreter written from scratch in C.",
-    repoUrl: "https://github.com/NickEinstein1/simple_shell",
-  },
-  {
-    name: "printf",
-    language: "C",
-    description:
-      "Team reimplementation of the C standard library printf() function with variadic arguments.",
-    repoUrl: "https://github.com/NickEinstein1/printf",
   },
   {
     name: "SALUS",
