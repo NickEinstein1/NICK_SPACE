@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github, Linkedin, Mail } from "lucide-react";
 import {
   AI_ITEMS,
   GITHUB_PROFILE_URL,
@@ -13,6 +13,7 @@ import {
   PUBLICATIONS,
   RELATED_REPOS,
   SCROLL_CAPTIONS,
+  SITE_META,
   STATS,
   TECH_STACK,
 } from "@/data/portfolio";
@@ -531,6 +532,14 @@ export function SpaceExperience() {
               <br />
               &gt; 64 bytes · latency <i>0.8 ms</i>
               <br />
+              &gt; email:{" "}
+              <a
+                href={`mailto:${SITE_META.email}`}
+                className="text-[var(--cy)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--fg)]"
+              >
+                {SITE_META.email}
+              </a>
+              <br />
               &gt; status: <b>accepting new missions</b>
             </div>
           </Reveal>
@@ -538,6 +547,10 @@ export function SpaceExperience() {
           <ContactForm />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href={`mailto:${SITE_META.email}`} className="btn or">
+              <Mail className="h-4 w-4" />
+              {SITE_META.email}
+            </a>
             <a
               href={LINKEDIN_URL}
               target="_blank"

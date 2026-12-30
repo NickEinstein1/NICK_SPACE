@@ -83,7 +83,7 @@ export const SITE_META = {
   tagline: "I build the chips that think and the models that fit inside them.",
   locationOrigin: "Nairobi, Kenya · 1.2864° S · 36.8172° E · 1,795 M",
   locationNow: "Silicon Valley, CA · 37.3861° N · 122.0839° W",
-  email: "hello@example.com",
+  email: "nickmwaurakaranu@gmail.com",
   github: GITHUB_PROFILE_URL,
   linkedin: LINKEDIN_URL,
 };

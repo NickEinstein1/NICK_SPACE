@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   const { name, email, mission, message } = parsed.data;
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "hello@example.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL || "nickmwaurakaranu@gmail.com";
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
 
   if (apiKey) {

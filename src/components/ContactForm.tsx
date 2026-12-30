@@ -155,10 +155,10 @@ export function ContactForm() {
         </button>
 
         <a
-          href="mailto:hello@example.com"
-          className="font-mono text-[11px] tracking-[0.16em] text-[var(--dim)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--cy)]"
+          href="mailto:nickmwaurakaranu@gmail.com"
+          className="font-mono text-[11px] tracking-[0.12em] text-[var(--cy)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--fg)]"
         >
-          Or open mail client →
+          nickmwaurakaranu@gmail.com →
         </a>
       </div>
 
