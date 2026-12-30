@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail } from "lucide-react";
 
 interface ApiResponse {
   ok: boolean;
@@ -156,9 +156,11 @@ export function ContactForm() {
 
         <a
           href="mailto:nickmwaurakaranu@gmail.com"
-          className="font-mono text-[11px] tracking-[0.12em] text-[var(--cy)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--fg)]"
+          aria-label="Send email"
+          title="Send email"
+          className="inline-flex h-11 w-11 items-center justify-center border border-[var(--ln)] text-[var(--cy)] transition hover:border-[var(--cy)] hover:bg-[var(--cy)] hover:text-[#001015]"
         >
-          nickmwaurakaranu@gmail.com →
+          <Mail className="h-4 w-4" />
         </a>
       </div>
 

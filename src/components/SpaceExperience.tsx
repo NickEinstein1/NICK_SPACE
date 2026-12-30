@@ -39,48 +39,12 @@ export function SpaceExperience() {
         <BinaryPortrait id="svArt" autoObserve={false} />
       </div>
 
-      <div id="code">
-        <header>
-          <span>LIVE SOURCE · GALAXY &amp; FLIGHT DYNAMICS</span>
-          <span id="cmeta">REAL UNITS</span>
-        </header>
-        <div id="cbody">
-          <pre id="cpre" />
-        </div>
-        <div id="clive" />
-      </div>
-
-      <div id="ap">
-        <button id="apPlay" type="button" title="Pause / resume autopilot">
-          ⏸
-        </button>
-        <div id="apInfo">
-          <small id="apLbl">LAUNCH SEQUENCE</small>
-          <div id="apBar">
-            <i id="apFill" />
-          </div>
-        </div>
-        <button id="apCode" type="button" title="Show the live source">
-          &lt;/&gt;
-        </button>
-        <span className="ap-spd" title="Constant 1× playback speed">
-          1×
-        </span>
-        <button id="apNext" type="button" title="Next chapter">
-          ⏭
-        </button>
-      </div>
-
       <canvas id="ck" />
 
       <div id="sub">
         <small>CAPTAIN KAEL ORION · TRANSMISSION</small>
         <span id="subt" />
       </div>
-
-      <button id="vbtn" type="button">
-        🔊 HEAR THE CAPTAIN
-      </button>
 
       <div id="stag">
         <small>KO-1 · NEURON-CLASS STARSHIP</small>
@@ -532,14 +496,6 @@ export function SpaceExperience() {
               <br />
               &gt; 64 bytes · latency <i>0.8 ms</i>
               <br />
-              &gt; email:{" "}
-              <a
-                href={`mailto:${SITE_META.email}`}
-                className="text-[var(--cy)] underline decoration-[var(--ln)] underline-offset-4 transition hover:text-[var(--fg)]"
-              >
-                {SITE_META.email}
-              </a>
-              <br />
               &gt; status: <b>accepting new missions</b>
             </div>
           </Reveal>
@@ -547,9 +503,13 @@ export function SpaceExperience() {
           <ContactForm />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href={`mailto:${SITE_META.email}`} className="btn or">
+            <a
+              href={`mailto:${SITE_META.email}`}
+              aria-label="Send email"
+              title="Send email"
+              className="btn or"
+            >
               <Mail className="h-4 w-4" />
-              {SITE_META.email}
             </a>
             <a
               href={LINKEDIN_URL}

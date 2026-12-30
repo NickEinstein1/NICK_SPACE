@@ -430,27 +430,13 @@ function shipFlight(p,t){
   if(p<.5&&L>=1.5)lab('KO-1',x+L*.35,y-L*.3,.8*cl((p-.07)/.05)*(1-cl((p-.46)/.04)));
 }
 // ---- Captain in the cockpit
-const ck=document.getElementById('ck'),kx=ck.getContext('2d'),sub=document.getElementById('sub'),subt=document.getElementById('subt'),vbtn=document.getElementById('vbtn');
+const ck=document.getElementById('ck'),kx=ck.getContext('2d'),sub=document.getElementById('sub'),subt=document.getElementById('subt');
 const CAPIMG=new Image(),capC=document.createElement('canvas'),cx2=capC.getContext('2d');capC.width=1024;capC.height=1024;
 let SKIN=[90,58,44];CAPIMG.onload=()=>{const t=document.createElement('canvas');t.width=t.height=1024;const x=t.getContext('2d');x.drawImage(CAPIMG,0,0);const d=x.getImageData(370,472,16,16).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}SKIN=[r/256,g/256,b/256]};
 CAPIMG.src="/images/captain-cockpit.webp";
 const SUBL='Captain Kael Orion of the KO-1. Hello — welcome to the world where space is quantifiable.',SAY='Captain Kael Orion of the K O one. Hello. Welcome to the world where space is quantifiable.';
 let introT=0,SPK0=0,SPKEND=0,LASTB=0,MS=0,BL0=0,NBL=0;
 function speak(){SPK0=performance.now();SPKEND=SPK0+6800}
-const playVoice = () => {
-  speak();
-  vbtn.textContent = "↻ REPLAY";
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(SAY);
-      u.rate = 0.96;
-      u.pitch = 0.92;
-      window.speechSynthesis.speak(u);
-    } catch {}
-  }
-};
-vbtn.addEventListener("click", playVoice, {signal});
 function ckHide(){ck.style.display='none'}
 const EYE=[[380,436],[632,434]],MT=652,MB=716;
 function capDraw(now,m,bl,sway){
@@ -567,8 +553,7 @@ function frame(now){
   const f=cl(1-Math.abs(p-.78)/.03);
   if(f>0){ctx.fillStyle=`rgba(255,245,230,${f})`;ctx.fillRect(0,0,W,H)}
   for(const c of caps){const[a,b]=c.r,w=(b-a)*.28;const v=c.k=='q'?qc:c.k=='w'?wc:c.k=='g'?rcP:p,o=cl((v-a)/w)*cl((b-v)/w)*(c.k=='q'?1-cl(Math.max(wc*12,rcP*12)):c.k=='w'?1-lv:1);c.e.style.opacity=c===caps[0]?Math.max(o,ease(cl((introB-.65)/.35))*(1-cl(p/.06))):o;c.e.style.transform=`scale(${.9+.12*cl((v-a)/(b-a))}) translateZ(0)`}
-  bar.style.transform=`scaleY(${p})`;dist.textContent=fmt(p);if(qc>.001){const fov=W/Sof(zoomU(qc));dist.textContent=qc>.84?'NAIROBI · 1.2864° S · 36.8172° E':'FIELD OF VIEW '+(fov>=10?Math.round(fov).toLocaleString('en'):fov.toFixed(1))+' KM'}tag.style.opacity=cl((qc-.8)*12)*(1-cl(Math.max(wc*12,rcP*12)));if(rcP>.001&&wc<=.001)dist.textContent='ROUTE 15,456 KM · COVERED '+Math.round(15456*.22*ease(cl((rcP-.2)/.65))).toLocaleString('en')+' KM';tag2.style.opacity=cl((wc-.9)*14)*(1-lv);tag2.style.translate='0 '+(-lv*70+Math.sin(now/450)*3)+'px';stg.style.opacity=(1-cl(introB*2.5))*(1-cl(p*30))*(1-cl((introT-2.4)/.4));subUpdate(performance.now(),p);vbtn.classList.toggle("visible", p < 0.08 && !AP.done);
-  vbtn.style.opacity=String(cl(1-p*12));vbtn.style.pointerEvents=p<.08?"auto":"none";
+  bar.style.transform=`scaleY(${p})`;dist.textContent=fmt(p);if(qc>.001){const fov=W/Sof(zoomU(qc));dist.textContent=qc>.84?'NAIROBI · 1.2864° S · 36.8172° E':'FIELD OF VIEW '+(fov>=10?Math.round(fov).toLocaleString('en'):fov.toFixed(1))+' KM'}tag.style.opacity=cl((qc-.8)*12)*(1-cl(Math.max(wc*12,rcP*12)));if(rcP>.001&&wc<=.001)dist.textContent='ROUTE 15,456 KM · COVERED '+Math.round(15456*.22*ease(cl((rcP-.2)/.65))).toLocaleString('en')+' KM';tag2.style.opacity=cl((wc-.9)*14)*(1-lv);tag2.style.translate='0 '+(-lv*70+Math.sin(now/450)*3)+'px';stg.style.opacity=(1-cl(introB*2.5))*(1-cl(p*30))*(1-cl((introT-2.4)/.4));subUpdate(performance.now(),p);
   if (svWrap && svArt) {
     if (wc > 0.9 && !svActive) { svActive = true; svArt.dispatchEvent(new Event("ko-start")); }
     if (wc < 0.8 && svActive) { svActive = false; svArt.dispatchEvent(new Event("ko-reset")); }
@@ -593,44 +578,23 @@ function apY(t,nd){const[T,Y]=nd||apNodes(),n=T.length;if(t<=0)return Y[0];if(t>
   let i=0;while(i<n-2&&t>=T[i+1])i++;const h=T[i+1]-T[i]||1e-6,s=(t-T[i])/h,s2=s*s,s3=s2*s;
   return(2*s3-3*s2+1)*Y[i]+(s3-2*s2+s)*h*m[i]+(-2*s3+3*s2)*Y[i+1]+(s3-s2)*h*m[i+1]}
 function apLabel(t){let c=0;for(const n of SEQ){c+=n[0];if(t<=c)return n[2]}return SEQ[SEQ.length-1][2]}
-function apBuild(){let c=0,last='';AP.ch=[];SEQ.forEach(n=>{if(n[2]!==last){AP.ch.push([c,n[2]]);last=n[2]}c+=n[0]});AP.total=c;
-  const bar=apEl('apBar');bar.querySelectorAll('u').forEach(u=>u.remove());AP.ch.forEach(q=>{const u=document.createElement('u');u.style.left=(INTRO+q[0])/(INTRO+AP.total)*100+'%';bar.appendChild(u)})}
-function apStop(){if(AP.on){AP.on=false;apUI()}}
-function apUI(){apEl('apPlay').textContent=AP.on?'⏸':'▶'}
-function apResume(){const nd=apNodes();if(scrollY<5){if(introT>=INTRO){AP.started=true;AP.t=0}}else{AP.started=true;let best=1e9,bt=0;for(let t=0;t<=AP.total;t+=.25){const d=Math.abs(apY(t,nd)-scrollY);if(d<best-1){best=d;bt=t}}AP.t=bt}AP.done=false;AP.on=true;apUI()}
-function apRestart(){scrollTo({top:0,behavior:'instant'});IT0=0;SPK0=0;SHP.ok=false;TRL.length=0;NBL=0;ORBA=1;spinT=0;simT=0;cur=0;tgt=0;qT=0;qc=0;wT=0;wc=0;rT=0;rcP=0;apNC=null;AP.started=false;AP.t=0;AP.done=false;AP.speed=1;AP.on=true;apUI()}
+function apBuild(){let c=0,last='';AP.ch=[];SEQ.forEach(n=>{if(n[2]!==last){AP.ch.push([c,n[2]]);last=n[2]}c+=n[0]});AP.total=c}
+function apStop(){if(AP.on){AP.on=false}}
+function apUI(){}
+function apResume(){const nd=apNodes();if(scrollY<5){if(introT>=INTRO){AP.started=true;AP.t=0}}else{AP.started=true;let best=1e9,bt=0;for(let t=0;t<=AP.total;t+=.25){const d=Math.abs(apY(t,nd)-scrollY);if(d<best-1){best=d;bt=t}}AP.t=bt}AP.done=false;AP.on=true}
+function apRestart(){scrollTo({top:0,behavior:'instant'});IT0=0;SPK0=0;SHP.ok=false;TRL.length=0;NBL=0;ORBA=1;spinT=0;simT=0;cur=0;tgt=0;qT=0;qc=0;wT=0;wc=0;rT=0;rcP=0;apNC=null;AP.started=false;AP.t=0;AP.done=false;AP.speed=1;AP.on=true}
 function apStep(dt){
   if(AP.on){
     if(!AP.started){if(introT>=INTRO){AP.started=true;AP.t=0}}
-    else{AP.t+=dt;scrollTo({top:apY(AP.t,apNodesC()),behavior:'instant'});onS();if(AP.t>=AP.total){AP.on=false;AP.done=true;apUI()}}
+    else{AP.t+=dt;scrollTo({top:apY(AP.t,apNodesC()),behavior:'instant'});onS();if(AP.t>=AP.total){AP.on=false;AP.done=true}}
   }
-  const el=AP.started?INTRO+AP.t:Math.min(introT,INTRO),lbl=!AP.started?(AP.on?'LAUNCH SEQUENCE':'MANUAL'):(AP.on||AP.done?apLabel(AP.t):'MANUAL · ▶ TO RESUME');
-  if(lbl!==AP.lbl){AP.lbl=lbl;apEl('apLbl').textContent=lbl}
-  apEl('apFill').style.transform=`scaleX(${cl(el/(INTRO+AP.total))})`}
+}
 addEventListener('resize',()=>{apNC=null;apBuild()},{signal});
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,apStop,{passive:true,signal}));
 addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','End','Home',' '].includes(e.key))apStop()},{signal});
-apEl('apPlay').addEventListener('click',()=>AP.on?apStop():apResume(),{signal});
-apEl('apNext').addEventListener('click',()=>{
-  if(!AP.started){AP.started=true;AP.t=0;AP.done=false;AP.on=true;apUI();return}
-  const n=AP.ch.find(q=>q[0]>AP.t+.5);AP.t=n?n[0]:AP.total;if(!AP.on)apResume()
-},{signal});
-apEl('apBar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),f=(e.clientX-r.left)/r.width*(INTRO+AP.total)-INTRO;if(f>=0){AP.started=true;AP.t=f;if(!AP.on){AP.on=true;apUI()}}},{signal});
-apBuild();apUI();
-// ---- Live source panel: prints the code that is actually running
-let codePin=false,codeOp=0,codeT=0;
-const codeEl=document.getElementById('code'),cpre=document.getElementById('cpre'),cbody=document.getElementById('cbody'),clive=document.getElementById('clive');
-const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const hl=src=>esc(src).replace(/(\/\/.*)|\b(function|const|let|return|if|for|new)\b|\b(\d+\.?\d*(?:e[+-]?\d+)?)\b|(Math\.\w+)/g,(m,c,k,n,mm)=>c?`<span class="c">${c}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:`<span class="m">${mm}</span>`);
-cpre.innerHTML=hl([rotationCurve,omegaPerSec,gravityAccel,guidanceThrust].map(f=>f.toString()).join('\n\n'));
-const pad=(x,n)=>String(x).padStart(n,' ');
-function codeUpdate(p,now,dt=.016){
-  const want=codePin&&p<.5;codeOp+=((want?1:0)-codeOp)*(1-Math.exp(-7.5*dt));codeEl.style.opacity=codeOp;if(codeOp<.02)return;
-  const mh=Math.max(0,cpre.offsetHeight-cbody.clientHeight);cpre.style.transform=`translateY(${-(Math.sin(now/5200)*.5+.5)*mh}px)`;
-  if(now-codeT<120)return;codeT=now;
-  const rK=10,v=rotationCurve(rK,AND.meta.vFlat,AND.meta.rCore),om=v/rK,per=2*Math.PI/(om*KMS_PER_KPC_TO_RAD_PER_MYR),q=simAt(p>.001?1e3:introT),g=gravityAccel([q[0],q[1],q[2]],SHIP.core,SHIP.GM,SHIP.eps),sp=60/(60-q[2]);
-  clive.textContent=`M31  particles ${AND.length.toLocaleString('en')}   1 s = ${MYR_PER_SEC} Myr\nr = ${rK} kpc  v = ${v.toFixed(0)} km/s  w = ${om.toFixed(1)} km/s/kpc  P = ${per.toFixed(0)} Myr\nSHIP t = ${Math.min(introT,3.8).toFixed(2)} s  z = ${q[2].toFixed(0)}  |v| = ${Math.hypot(q[3],q[4],q[5]).toFixed(0)} u/s\ng = ${Math.hypot(g[0],g[1],g[2]).toFixed(1)} u/s2  thrust = ${(q[6]*100).toFixed(0)} %  scale = ${sp.toFixed(3)}`}
-const apCodeBtn=document.getElementById('apCode');apCodeBtn.addEventListener('click',()=>{codePin=!codePin;apCodeBtn.style.background=codePin?'var(--cy)':'';apCodeBtn.style.color=codePin?'#001015':''},{signal});
+apBuild();
+// ---- Live source panel (disabled when UI buttons are hidden)
+function codeUpdate(_p,_now,_dt){}
 // ---- The Path: Nairobi -> Silicon Valley along the great circle
 const pathEl=document.getElementById('path');let rT=0,rcP=0,PH={x:0,y:0,h:-2.5,ok:false},CLK={t:0,a:'',b:''};
 const GCN=(()=>{const p1=NB[0]*RAD,l1=NB[1]*RAD,p2=SVc[0]*RAD,l2=SVc[1]*RAD,d=Math.acos(Math.sin(p1)*Math.sin(p2)+Math.cos(p1)*Math.cos(p2)*Math.cos(l2-l1)),o=[];
