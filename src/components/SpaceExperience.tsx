@@ -39,13 +39,6 @@ export function SpaceExperience() {
         <BinaryPortrait id="svArt" autoObserve={false} />
       </div>
 
-      <canvas id="ck" />
-
-      <div id="sub">
-        <small>CAPTAIN NICK KARANU · TRANSMISSION</small>
-        <span id="subt" />
-      </div>
-
       <div id="stag">
         <small>KO-1 · NEURON-CLASS STARSHIP</small>
         <b>Hardware × Intelligence vessel</b>
