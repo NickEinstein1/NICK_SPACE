@@ -504,7 +504,7 @@ export const SCROLL_CAPTIONS: ScrollCaption[] = [
     range: [0.95, 1],
     eyebrow: "Pale blue dot",
     headingLines: ["Home."],
-    body: "Andromeda still burns overhead — the way we came. Preparing landing…",
+    body: "Preparing landing…",
   },
   {
     attr: "q",

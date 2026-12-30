@@ -82,11 +82,11 @@ function gal(P,sc,ys,rot,cx,cy,al,tl,cam=0){
   for(const q of P){const a=q.a+q.w*rot+cam,x=Math.cos(a)*q.r*sc,y=Math.sin(a)*q.r*sc*ys,gh=(7+3*q.s)*gk,gw=gh*GW/GH;ctx.drawImage(GLY.cv,q.ch*GW,(q.hb*3+q.ab)*GH,GW,GH,cx+x*ct-y*st-gw/2,cy+x*st+y*ct-gh/2,gw,gh)}
   ctx.restore();
   return(r,a0)=>{const a=a0+omegaPerSec(r,P.meta)*rot+cam,x=Math.cos(a)*r*sc,y=Math.sin(a)*r*sc*ys;return[cx+x*ct-y*st,cy+x*st+y*ct]}}
-function andro(p,t){const al=Math.max(1-ease(cl((p-.4)/.06)),ease(cl((p-.94)/.05))*.85);if(al<=.01)return;
-  const q=Math.min(p,.17),k=ease(cl(p/.17)),m=ease(cl((p-.17)/.25)),late=p>.6;let sc,x,y,ys;
-  if(late){sc=H*.2;x=W*.74;y=H*.26;ys=.25}else{sc=lerp(lerp(H*1.05,H*.16,k),H*.08,m);x=lerp(lerp(W/2,W*.25,k),W*.8,m);y=lerp(lerp(H/2,H*.3,k),H*.2,m);ys=lerp(.22,.3,k)}
+function andro(p,t){const al=1-ease(cl((p-.4)/.06));if(al<=.01){ckHide();return}
+  const q=Math.min(p,.17),k=ease(cl(p/.17)),m=ease(cl((p-.17)/.25));
+  const sc=lerp(lerp(H*1.05,H*.16,k),H*.08,m),x=lerp(lerp(W/2,W*.25,k),W*.8,m),y=lerp(lerp(H/2,H*.3,k),H*.2,m),ys=lerp(.22,.3,k);
   ANDR={x,y,sc,ys,tl:-.5+q*4,al};const S=p<.07?shipPose(p,t,ANDR):null;if(S)commUpdate(S);else ckHide();const back=S&&S.b>.6&&S.z<0;if(back)drawShip(S,t);
-  gal(AND,sc,ys,t,x,y,al,-.5+q*4,late?0:q*8);if(S&&!back)drawShip(S,t);
+  gal(AND,sc,ys,t,x,y,al,-.5+q*4,q*8);if(S&&!back)drawShip(S,t);
   lab('M31 · ANDROMEDA',x-52,y+sc*.5+16,al*cl((p-.08)/.05))}
 function web(p,t){const v=ease(cl((p-.1)/.05))*(1-ease(cl((p-.29)/.05)));if(v<=.01)return;
   const an=p*7+t*.04,c=Math.cos(an),s=Math.sin(an),sc=H*lerp(.9,.55,cl((p-.1)/.2));
