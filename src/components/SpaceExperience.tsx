@@ -62,9 +62,9 @@ export function SpaceExperience() {
         <button id="apCode" type="button" title="Show the live source">
           &lt;/&gt;
         </button>
-        <button id="apSpd" type="button" title="Speed">
+        <span className="ap-spd" title="Constant 1× playback speed">
           1×
-        </button>
+        </span>
         <button id="apNext" type="button" title="Next chapter">
           ⏭
         </button>
@@ -106,10 +106,6 @@ export function SpaceExperience() {
 
       <div className="bar">
         <i id="bar" />
-      </div>
-
-      <div className="scroll" id="hint">
-        SCROLL TO TRAVEL
       </div>
 
       {SCROLL_CAPTIONS.map((cap, i) => {
