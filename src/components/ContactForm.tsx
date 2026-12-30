@@ -55,14 +55,14 @@ export function ContactForm() {
       className="mx-auto mt-6 max-w-xl border border-[var(--ln)] bg-[rgba(4,8,20,0.78)] p-6 text-left backdrop-blur-md"
       noValidate
     >
-      <div className="mb-4 flex items-center justify-between border-b border-[var(--ln)] pb-3 font-mono text-[11px] tracking-[0.2em] text-[var(--cy)]">
+      <div className="mb-4 flex items-center justify-between border-b border-[var(--ln)] pb-3 font-mono text-xs font-semibold tracking-[0.16em] text-[var(--cy)]">
         <span>UPLINK // KO-1 CHANNEL</span>
         <span className="text-[var(--dim)]">POST /api/contact</span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[10px] tracking-[0.22em] text-[var(--dim)] uppercase">
+          <span className="mb-1.5 block font-mono text-xs font-semibold tracking-[0.16em] text-[#dce9ff] uppercase">
             Callsign / Name
           </span>
           <input
@@ -81,7 +81,7 @@ export function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block font-mono text-[10px] tracking-[0.22em] text-[var(--dim)] uppercase">
+          <span className="mb-1.5 block font-mono text-xs font-semibold tracking-[0.16em] text-[#dce9ff] uppercase">
             Return Frequency (Email)
           </span>
           <input
@@ -101,7 +101,7 @@ export function ContactForm() {
       </div>
 
       <label className="mt-4 block">
-        <span className="mb-1.5 block font-mono text-[10px] tracking-[0.22em] text-[var(--dim)] uppercase">
+        <span className="mb-1.5 block font-mono text-xs font-semibold tracking-[0.16em] text-[#dce9ff] uppercase">
           Mission Vector
         </span>
         <select
@@ -121,7 +121,7 @@ export function ContactForm() {
       </label>
 
       <label className="mt-4 block">
-        <span className="mb-1.5 block font-mono text-[10px] tracking-[0.22em] text-[var(--dim)] uppercase">
+        <span className="mb-1.5 block font-mono text-xs font-semibold tracking-[0.16em] text-[#dce9ff] uppercase">
           Transmission Packet
         </span>
         <textarea

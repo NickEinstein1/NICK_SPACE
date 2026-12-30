@@ -94,7 +94,7 @@ function web(p,t){const v=ease(cl((p-.1)/.05))*(1-ease(cl((p-.29)/.05)));if(v<=.
   for(const q of N){const x=q[0]*c-q[2]*s,z=q[0]*s+q[2]*c+2.6,k=1.6/z;ctx.fillStyle=`hsla(${q[3]<.5?210:30},90%,${70+q[3]*25}%,${cl(k*.7)})`;const r=k*(1.2+q[3]*2);ctx.fillRect(W/2+x*sc*k,H/2+q[1]*sc*k,r,r)}
   const m=cl((p-.2)/.08),g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,40+m*140);g.addColorStop(0,`rgba(255,240,200,${.9*m})`);g.addColorStop(1,'rgba(255,200,120,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
   lab('MILKY WAY',W/2-34,H/2+60+m*60,v*m)}
-function lab(s,x,y,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#4df3ff';ctx.font='11px JetBrains Mono,monospace';ctx.fillText(s,x,y);ctx.restore()}
+function lab(s,x,y,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#8cf7ff';ctx.shadowColor='rgba(0,0,0,0.95)';ctx.shadowBlur=10;ctx.font='700 12.5px JetBrains Mono,monospace';ctx.fillText(s,x,y);ctx.restore()}
 function sky(){}
 function milky(p,t){const al=ease(cl((p-.26)/.04))*(1-ease(cl((p-.5)/.05)));if(al<=0)return;const k=ease(cl((p-.27)/.25));
   const f=gal(MW,lerp(H*.22,H*3.4,k),lerp(.5,.9,k),t,W/2,H/2,al,.4-k*.4);

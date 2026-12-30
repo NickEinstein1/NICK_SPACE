@@ -108,7 +108,7 @@ export default async function MissionDetailPage({
               key={metric.label}
               className="border border-[var(--ln)] bg-[var(--glass)] p-4 backdrop-blur-md"
             >
-              <div className="font-mono text-[10px] tracking-[0.22em] text-[var(--dim)]">
+              <div className="font-mono text-xs font-semibold tracking-[0.16em] text-[#dce9ff]">
                 {metric.label}
               </div>
               <div className="mt-2 text-2xl font-bold tracking-tight text-[var(--cy)] sm:text-3xl">
@@ -134,7 +134,7 @@ export default async function MissionDetailPage({
               <Cpu className="h-3.5 w-3.5" />
               SYSTEM ARCHITECTURE
             </div>
-            <ul className="space-y-3 text-sm leading-relaxed text-[var(--dim)]">
+            <ul className="space-y-3 text-base leading-relaxed text-[#d0def4]">
               {mission.architecture.map((item) => (
                 <li
                   key={item}
@@ -151,7 +151,7 @@ export default async function MissionDetailPage({
               <CheckCircle2 className="h-3.5 w-3.5" />
               VERIFIED OUTCOMES
             </div>
-            <ul className="space-y-3 text-sm leading-relaxed text-[var(--fg)]/90">
+            <ul className="space-y-3 text-base leading-relaxed text-[#f0f6ff]">
               {mission.outcomes.map((item) => (
                 <li
                   key={item}

@@ -284,7 +284,7 @@ export function SpaceExperience() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="id">{mission.code}</div>
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--cy)] uppercase">
+                    <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--cy)] uppercase">
                       {mission.language}
                     </span>
                   </div>
@@ -306,7 +306,7 @@ export function SpaceExperience() {
                       <span key={chip}>{chip}</span>
                     ))}
                   </div>
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--ln)] pt-4 font-mono text-[10px] tracking-[0.2em]">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--ln)] pt-4 font-mono text-xs font-semibold tracking-[0.14em]">
                     <Link
                       href={`/missions/${mission.slug}`}
                       className="text-[var(--cy)] transition hover:underline"
@@ -330,7 +330,7 @@ export function SpaceExperience() {
           </Reveal>
 
           <Reveal className="mt-10 border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.24em] text-[var(--or)]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-[var(--or)]">
               <span>{"// SYSTEMS, C PORTFOLIO & DEPLOYED BUILDS"}</span>
               <span className="text-[var(--dim)]">GITHUB.COM/NICKEINSTEIN1</span>
             </div>
@@ -341,7 +341,7 @@ export function SpaceExperience() {
                   className="flex flex-col justify-between border border-[var(--ln)]/80 bg-[rgba(2,5,18,0.68)] p-4 transition hover:border-[var(--cy)]"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                    <div className="flex items-center justify-between gap-2 font-mono text-sm">
                       <a
                         href={repo.repoUrl}
                         target="_blank"
@@ -351,11 +351,11 @@ export function SpaceExperience() {
                         {repo.name}
                       </a>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#d0def4]">
                       {repo.description}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em]">
+                  <div className="mt-3 flex items-center justify-between font-mono text-xs font-semibold tracking-[0.12em]">
                     <span className="text-[var(--or)]">{repo.language}</span>
                     <div className="flex items-center gap-3">
                       {repo.liveUrl && (
@@ -400,7 +400,7 @@ export function SpaceExperience() {
                 key={pub.id}
                 className="group border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md transition duration-300 hover:border-[var(--cy)] hover:shadow-[0_0_50px_rgba(77,243,255,0.14)] sm:p-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-[0.22em]">
+                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs font-semibold tracking-[0.18em]">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="text-[var(--or)]">{pub.code}</span>
                     <span className="text-[var(--ln)]">|</span>
@@ -408,7 +408,7 @@ export function SpaceExperience() {
                     <span className="text-[var(--ln)]">|</span>
                     <span className="text-[var(--dim)]">{pub.date}</span>
                   </div>
-                  <span className="border border-[var(--ln)] px-2 py-0.5 text-[10px] text-[var(--dim)]">
+                  <span className="border border-[var(--ln)] px-2.5 py-0.5 text-xs text-[#dce9ff]">
                     {pub.license}
                   </span>
                 </div>
@@ -424,11 +424,11 @@ export function SpaceExperience() {
                   </a>
                 </h4>
 
-                <p className="mt-2 font-mono text-xs tracking-[0.06em] text-[var(--fg)]/80">
+                <p className="mt-2 font-mono text-sm tracking-[0.04em] text-[#eef4ff]">
                   {pub.authors}
                 </p>
 
-                <p className="mt-3 max-w-4xl text-sm leading-relaxed text-[var(--dim)] sm:text-[15px]">
+                <p className="mt-3 max-w-4xl text-base leading-relaxed text-[#d0def4]">
                   {pub.summary}
                 </p>
 
@@ -439,7 +439,7 @@ export function SpaceExperience() {
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-[0.14em]">
+                  <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-semibold tracking-[0.12em]">
                     <span className="text-[var(--dim)]">DOI:{pub.doi}</span>
                     <a
                       href={pub.doiUrl}
