@@ -329,7 +329,7 @@ export function SpaceExperience() {
             ))}
           </Reveal>
 
-          <Reveal className="mt-10 border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md">
+          <Reveal className="mt-10 border border-[var(--ln)] bg-[var(--glass)] p-5 backdrop-blur-md sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-[var(--or)]">
               <span>{"// SYSTEMS, C PORTFOLIO & DEPLOYED BUILDS"}</span>
               <span className="text-[var(--dim)]">GITHUB.COM/NICKEINSTEIN1</span>
@@ -398,7 +398,7 @@ export function SpaceExperience() {
             {PUBLICATIONS.map((pub) => (
               <article
                 key={pub.id}
-                className="group border border-[var(--ln)] bg-[var(--glass)] p-6 backdrop-blur-md transition duration-300 hover:border-[var(--cy)] hover:shadow-[0_0_50px_rgba(77,243,255,0.14)] sm:p-8"
+                className="group min-w-0 border border-[var(--ln)] bg-[var(--glass)] p-5 backdrop-blur-md transition duration-300 hover:border-[var(--cy)] hover:shadow-[0_0_50px_rgba(77,243,255,0.14)] sm:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs font-semibold tracking-[0.18em]">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -440,7 +440,7 @@ export function SpaceExperience() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4 font-mono text-xs font-semibold tracking-[0.12em]">
-                    <span className="text-[var(--dim)]">DOI:{pub.doi}</span>
+                    <span className="break-all text-[var(--dim)]">DOI:{pub.doi}</span>
                     <a
                       href={pub.doiUrl}
                       target="_blank"
@@ -507,7 +507,7 @@ export function SpaceExperience() {
               href={`mailto:${SITE_META.email}`}
               aria-label="Send email"
               title="Send email"
-              className="btn or"
+              className="btn or min-w-[44px] px-3.5"
             >
               <Mail className="h-4 w-4" />
             </a>

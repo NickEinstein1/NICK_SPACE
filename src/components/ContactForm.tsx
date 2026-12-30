@@ -52,7 +52,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto mt-6 max-w-xl border border-[var(--ln)] bg-[rgba(4,8,20,0.78)] p-6 text-left backdrop-blur-md"
+      className="mx-auto mt-6 w-full max-w-xl border border-[var(--ln)] bg-[rgba(4,8,20,0.84)] p-5 text-left backdrop-blur-md sm:p-7"
       noValidate
     >
       <div className="mb-4 flex items-center justify-between border-b border-[var(--ln)] pb-3 font-mono text-xs font-semibold tracking-[0.16em] text-[var(--cy)]">
@@ -71,10 +71,10 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ada Lovelace"
-            className="w-full border border-[var(--ln)] bg-[#020512] px-3 py-2.5 font-mono text-sm text-[var(--fg)] outline-none transition focus:border-[var(--cy)]"
+            className="w-full border border-[var(--ln)] bg-[#020512] px-3.5 py-3 font-mono text-base text-[var(--fg)] outline-none transition focus:border-[var(--cy)] sm:text-sm"
           />
           {result?.issues?.name && (
-            <span className="mt-1 block font-mono text-[11px] text-[var(--or)]">
+            <span className="mt-1 block font-mono text-xs text-[var(--or)]">
               {result.issues.name[0]}
             </span>
           )}
@@ -90,10 +90,10 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@domain.com"
-            className="w-full border border-[var(--ln)] bg-[#020512] px-3 py-2.5 font-mono text-sm text-[var(--fg)] outline-none transition focus:border-[var(--cy)]"
+            className="w-full border border-[var(--ln)] bg-[#020512] px-3.5 py-3 font-mono text-base text-[var(--fg)] outline-none transition focus:border-[var(--cy)] sm:text-sm"
           />
           {result?.issues?.email && (
-            <span className="mt-1 block font-mono text-[11px] text-[var(--or)]">
+            <span className="mt-1 block font-mono text-xs text-[var(--or)]">
               {result.issues.email[0]}
             </span>
           )}
@@ -107,7 +107,7 @@ export function ContactForm() {
         <select
           value={mission}
           onChange={(e) => setMission(e.target.value)}
-          className="w-full border border-[var(--ln)] bg-[#020512] px-3 py-2.5 font-mono text-sm text-[var(--fg)] outline-none transition focus:border-[var(--cy)]"
+          className="w-full border border-[var(--ln)] bg-[#020512] px-3.5 py-3 font-mono text-base text-[var(--fg)] outline-none transition focus:border-[var(--cy)] sm:text-sm"
         >
           <option value="Hardware × AI collaboration">
             Hardware × AI collaboration
@@ -130,7 +130,7 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell me about the board, model, or system you want to build..."
-          className="w-full resize-y border border-[var(--ln)] bg-[#020512] px-3 py-2.5 font-mono text-sm text-[var(--fg)] outline-none transition focus:border-[var(--cy)]"
+          className="w-full resize-y border border-[var(--ln)] bg-[#020512] px-3.5 py-3 font-mono text-base text-[var(--fg)] outline-none transition focus:border-[var(--cy)] sm:text-sm"
         />
         {result?.issues?.message && (
           <span className="mt-1 block font-mono text-[11px] text-[var(--or)]">

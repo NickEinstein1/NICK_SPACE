@@ -55,7 +55,7 @@ export default async function MissionDetailPage({
         <span>{mission.code} · {mission.year}</span>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-5xl px-6 pb-28 pt-28">
+      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-24 sm:px-6 sm:pb-28 sm:pt-28">
         <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-[var(--or)]">
           <span>{mission.code}</span>
           <span className="text-[var(--ln)]">|</span>

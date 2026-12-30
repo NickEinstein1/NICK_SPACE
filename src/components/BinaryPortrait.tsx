@@ -259,7 +259,7 @@ export function BinaryPortrait({
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        if (started) build();
+        if (started && Math.abs(el.offsetWidth - W0) > 2) build();
       }, 250);
     };
     window.addEventListener("resize", onResize);
