@@ -22,8 +22,7 @@ export const metadata: Metadata = {
     "Hardware engineer. AI engineer. I build the chips that think and the models that fit inside them. Born in Nairobi, building in Silicon Valley.",
   openGraph: {
     title: "Nick Karanu — Silicon × Intelligence",
-    description:
-      "Interactive spaceflight portfolio spanning FPGA/RTL silicon design, embedded AI, and autonomous hardware systems.",
+    description: "Let's take a flight to hardware and silicon systems in time.",
     type: "website",
   },
 };
