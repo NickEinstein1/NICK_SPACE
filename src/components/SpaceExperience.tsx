@@ -20,6 +20,7 @@ import {
 import { mountSpaceEngine } from "@/lib/space-engine";
 import { BinaryPortrait } from "@/components/BinaryPortrait";
 import { ContactForm } from "@/components/ContactForm";
+import { NKLogo } from "@/components/NKLogo";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 
@@ -57,7 +58,10 @@ export function SpaceExperience() {
 
       <div className="hud">
         <Link href="#home">
-          <b>Nick Karanu</b> // HW × AI
+          <NKLogo size={22} />
+          <span>
+            <b>Nick Karanu</b> // HW × AI
+          </span>
         </Link>
         <span id="dist">2,537,000 LY</span>
       </div>

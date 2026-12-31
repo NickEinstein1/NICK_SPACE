@@ -10,6 +10,7 @@ import {
   Github,
 } from "lucide-react";
 import { DeepSpaceGL } from "@/components/DeepSpaceGL";
+import { NKLogo } from "@/components/NKLogo";
 import { MISSIONS, getMissionBySlug } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -50,7 +51,10 @@ export default async function MissionDetailPage({
       <header className="hud">
         <Link href="/#work" className="inline-flex items-center gap-2 hover:text-[var(--cy)]">
           <ArrowLeft className="h-3.5 w-3.5" />
-          <b>Nick Karanu</b> // MISSIONS
+          <NKLogo size={20} />
+          <span>
+            <b>Nick Karanu</b> // MISSIONS
+          </span>
         </Link>
         <span>{mission.code} · {mission.year}</span>
       </header>
