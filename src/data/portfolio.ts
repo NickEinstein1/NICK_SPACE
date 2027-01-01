@@ -372,8 +372,23 @@ export const RELATED_REPOS: RelatedRepo[] = [
 
 export const PUBLICATIONS: Publication[] = [
   {
-    id: "zenodo-25427745",
+    id: "zenodo-25816746",
     code: "PUB 001",
+    title: "Bitcoin Decentralization Deep Research",
+    authors: "Nick Karanu",
+    date: "DEC 2026",
+    type: "WORKING PAPER",
+    license: "CC BY 4.0",
+    doi: "10.5281/zenodo.25816746",
+    doiUrl: "https://doi.org/10.5281/zenodo.25816746",
+    summary:
+      "Analyzes Bitcoin's decentralization as an engineered property across four independently verifiable layers: cryptographic primitives (SHA-256, secp256k1, Merkle trees), peer-to-peer full-node verification, Nakamoto proof-of-work consensus, and halving/fee incentive alignment.",
+    chips: ["Bitcoin", "SHA-256", "secp256k1", "Decentralization"],
+    accent: "cy",
+  },
+  {
+    id: "zenodo-25427745",
+    code: "PUB 002",
     title:
       "CATIA: An Open, Explainable Framework for Multi-Peril Catastrophe Risk Analytics—Architecture, Reproducibility, and Controlled Numerical Verification.",
     authors: "Nick Karanu",
@@ -389,7 +404,7 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     id: "zenodo-24202493",
-    code: "PUB 002",
+    code: "PUB 003",
     title: "Nexus Core: A CPU-Native Hybrid Architecture for Language Modeling.",
     authors: "Prof. Kamala Marepalli, Ian K. Too, Nick Karanu, Ahmed Mansoor",
     date: "NOV 2026",
@@ -404,7 +419,7 @@ export const PUBLICATIONS: Publication[] = [
   },
   {
     id: "zenodo-23510884",
-    code: "PUB 003",
+    code: "PUB 004",
     title: "Reversing SHA-256: Exact Structure-Aware Inference",
     authors: "Brian Njiiri, Nick Karanu",
     date: "OCT 2026",
@@ -423,7 +438,7 @@ export const STATS: StatItem[] = [
   { value: "40+", label: "BOARDS TAPED OUT" },
   { value: "12", label: "MODELS AT THE EDGE" },
   { value: "30", label: "PUBLIC GITHUB REPOS" },
-  { value: "3", label: "PUBLICATIONS" },
+  { value: "4", label: "PUBLICATIONS" },
   { value: "∞", label: "CURIOSITY" },
 ];
 
